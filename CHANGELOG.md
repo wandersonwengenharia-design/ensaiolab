@@ -5,6 +5,21 @@ Plataforma de ensaio e produção musical que complementa o leitor de partituras
 - **App instalável (a partir da Rev. 03):** este repositório, publicado pelo GitHub Pages.
 - **Versão claude.ai (Rev. 00–02):** https://claude.ai/artifact/8zLA4szb64oNe8fxUWGLHR. Continua no ar e não foi alterada.
 
+## Rev. 04 — 02/12/2026 — Versões de faixa e nome na lateral
+### Novo
+- **Bateria e instrumentos virtuais** (piano, baixo, cordas, synth) ganharam três controles no editor:
+  - **Voltar ao original**: volta ao ritmo pronto escolhido (ex.: Samba) ou às notas de quando a faixa foi criada. Pede confirmação com dois toques e pode ser desfeito.
+  - **Salvar versão**: guarda o estado atual da faixa com um nome (ex.: “Levada do refrão”).
+  - **Versões (n)…**: lista para voltar a uma versão salva ou apagar uma versão.
+- **Renomear a faixa direto na lateral esquerda**: toque no nome (sublinhado pontilhado), digite e confirme.
+### Corrigido
+- **Gravação muda no iPhone**: a “Gravação 19:50” do teste saiu sem som. Antes de cada gravação, o app agora confere se o microfone está entregando som e, se vier silêncio absoluto, reabre o microfone uma vez. Se ainda assim a gravação vier muda, aparece um aviso explicando o que fazer.
+### Dados
+- Campos novos nas faixas: `original` e `versoes`. São acrescentados automaticamente aos projetos da Rev. 03 ao abrir, sem perder nada; o “original” das faixas antigas passa a ser o estado em que estavam ao abrir pela primeira vez na Rev. 04.
+### Testes (Chromium, tela de iPhone 13)
+- Editar a grade → salvar versão → editar de novo → voltar ao original (Samba) → usar a versão salva: passou.
+- Renomear pela lateral; gravação depois das mudanças; versões e original preservados após recarregar. Nenhum erro no console.
+
 ## Rev. 03 — 02/12/2026 — App próprio, gravação e afinador
 ### Novo
 - **App próprio, fora do claude.ai.** Abre no navegador e pode ser instalado na tela de início do iPhone (Safari › Compartilhar › Adicionar à Tela de Início). Funciona sem internet depois da primeira abertura.

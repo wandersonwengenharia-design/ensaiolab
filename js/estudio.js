@@ -43,12 +43,12 @@ function novaFaixa(tipo, inst, nome) {
   const cor = CORES.find(c => !usadas.has(c)) || CORES[n % CORES.length];
   const base = tipo === 'audio' ? 'Áudio' : tipo === 'bateria' ? 'Bateria' : INSTR[inst] || 'Instrumento';
   let nm = nome || base, k = 2; while (!nome && EST.p.faixas.some(f => f.nome === nm)) nm = base + ' ' + k++;
-  return { id: novoId('f'), tipo, inst: inst || null, nome: nm, cor, vol: 0.8, pan: 0, mute: false, solo: false, fx: fxPadrao(tipo === 'midi' ? { reverb: 0.12 } : null), regioes: [], notas: [], padrao: {} };
+  return { id: novoId('f'), tipo, inst: inst || null, nome: nm, cor, vol: 0.8, pan: 0, mute: false, solo: false, fx: fxPadrao(tipo === 'midi' ? { reverb: 0.12 } : null), regioes: [], notas: [], padrao: {}, versoes: [] };
 }
 function normaliza(p) {   // aceita projetos da Rev. 02 sem perder nada
   p.audios = p.audios || {}; p.faixas = p.faixas || []; p.comp = p.comp || [4, 4]; p.tom = p.tom || { r: 0, minor: false };
   p.bpm = p.bpm || 100; p.compassos = p.compassos || 16; p.master = p.master ?? 0.9;
-  p.faixas.forEach(f => { f.fx = fxPadrao(f.fx); f.regioes = f.regioes || []; f.notas = f.notas || []; f.padrao = f.padrao || {}; });
+  p.faixas.forEach(f => { f.fx = fxPadrao(f.fx); f.regioes = f.regioes || []; f.notas = f.notas || []; f.padrao = f.padrao || {}; f.versoes = f.versoes || []; if (f.tipo !== 'audio' && !f.original) f.original = conteudoFaixa(f); });
   return p;
 }
 function garantaTamanho() {
@@ -309,6 +309,7 @@ function desenha() {
     const tipo = f.tipo === 'audio' ? (f.voz ? 'voz' : 'áudio') : f.tipo === 'bateria' ? 'bateria' : (INSTR[f.inst] || 'instrumento').toLowerCase();
     cab.innerHTML = `<div><div class="nome"></div><div class="tipo">${tipo}</div></div><div class="ms"><button class="m" aria-label="Mudo" aria-pressed="${f.mute}">M</button><button class="s" aria-label="Solo" aria-pressed="${f.solo}">S</button><button class="o" aria-label="Opções da faixa">⋯</button></div>`;
     cab.querySelector('.nome').textContent = f.nome;
+    cab.querySelector('.nome').onclick = e => { e.stopPropagation(); if (EST.gravando) return; EST.sel = f.id; renomeiaFaixa(f, e.currentTarget); };
     cab.querySelector('.m').onclick = e => { e.stopPropagation(); f.mute = !f.mute; e.currentTarget.setAttribute('aria-pressed', f.mute); aplicaMixer(); mudou(); };
     cab.querySelector('.s').onclick = e => { e.stopPropagation(); f.solo = !f.solo; e.currentTarget.setAttribute('aria-pressed', f.solo); aplicaMixer(); mudou(); };
     cab.querySelector('.o').onclick = e => { e.stopPropagation(); abreFolhaFaixa(f); };
@@ -419,6 +420,7 @@ function desenhaEditor() {
     si.innerHTML = Object.entries(INSTR).map(([k, v]) => `<option value="${k}">${v}</option>`).join(''); si.value = f.inst; si.onchange = () => { f.inst = si.value; mudou(true); }; A.append(si);
     const sd = document.createElement('select'); sd.setAttribute('aria-label', 'Duração da nota');
     sd.innerHTML = [[0.25, 'Semicolcheia'], [0.5, 'Colcheia'], [1, 'Semínima'], [2, 'Mínima'], [4, 'Semibreve']].map(([v, t]) => `<option value="${v}">${t}</option>`).join(''); sd.value = EST.durNota; sd.onchange = () => { EST.durNota = +sd.value; }; A.append(sd);
+    botoesVersao(f, A, btn);
     btn('Limpar notas', e => { if (!confirmaBtn(e.target)) return; f.notas = []; mudou(true); desenha(); }, 'perigo');
     pianoRoll(f, C);
   } else {
@@ -427,10 +429,54 @@ function desenhaEditor() {
     sp.innerHTML = '<option value="">Ritmo pronto…</option>' + Object.entries(RITMOS).map(([k, v]) => `<option value="${k}">${v.nome}</option>`).join('');
     sp.onchange = () => { aplicaRitmo(f, sp.value); mudou(true); desenha(); };
     A.append(sp);
+    botoesVersao(f, A, btn);
     gradeBateria(f, C);
   }
 }
-function aplicaRitmo(f, k) { const pd = RITMOS[k]; if (!pd) return; const ps = passosCompasso(); f.padrao = {}; BAT.forEach(([key]) => { f.padrao[key] = (pd[key] || '').padEnd(16, '0').slice(0, ps).padEnd(ps, '0'); }); }
+function aplicaRitmo(f, k) { const pd = RITMOS[k]; if (!pd) return; const ps = passosCompasso(); f.padrao = {}; BAT.forEach(([key]) => { f.padrao[key] = (pd[key] || '').padEnd(16, '0').slice(0, ps).padEnd(ps, '0'); }); f.original = conteudoFaixa(f); f.original.nome = pd.nome; }
+// ---------- original e versões de faixas de bateria e instrumentos ----------
+function conteudoFaixa(f) { return f.tipo === 'bateria' ? { padrao: { ...f.padrao } } : { notas: (f.notas || []).map(n => ({ ...n })), inst: f.inst }; }
+function aplicaConteudo(f, c) {
+  if (!c) return;
+  if (f.tipo === 'bateria') { const ps = passosCompasso(); f.padrao = {}; Object.entries(c.padrao || {}).forEach(([k, l]) => { f.padrao[k] = String(l).padEnd(ps, '0').slice(0, ps); }); }
+  else { f.notas = (c.notas || []).map(n => ({ ...n })); if (c.inst) f.inst = c.inst; garantaTamanho(); }
+}
+function botoesVersao(f, A, btn) {
+  f.versoes = f.versoes || [];
+  btn('Voltar ao original', e => {
+    if (!confirmaBtn(e.target)) return;
+    aplicaConteudo(f, f.original); mudou(true); desenha();
+    aviso('Faixa voltou ao original' + (f.original && f.original.nome ? ' (' + f.original.nome + ')' : '') + '. Se mudar de ideia, toque em Desfazer.');
+  });
+  btn('Salvar versão', () => {
+    const sug = 'Versão ' + (f.versoes.length + 1);
+    let nome = null; try { nome = prompt('Nome desta versão da faixa “' + f.nome + '”:', sug); } catch (x) { nome = sug; }
+    if (nome === null) return;
+    f.versoes.push({ id: novoId('v'), nome: (nome.trim() || sug).slice(0, 40), em: Date.now(), c: conteudoFaixa(f) });
+    mudou(); desenha(); aviso('Versão “' + f.versoes[f.versoes.length - 1].nome + '” salva. Abra “Versões” para voltar a ela quando quiser.');
+  });
+  if (!f.versoes.length) return;
+  const sv = document.createElement('select'); sv.setAttribute('aria-label', 'Versões salvas da faixa');
+  sv.innerHTML = `<option value="">Versões (${f.versoes.length})…</option><optgroup label="Usar esta versão">` +
+    f.versoes.map(v => `<option value="u:${v.id}">${v.nome.replace(/</g, '&lt;')} · ${dataBR(v.em)}</option>`).join('') + '</optgroup><optgroup label="Apagar versão">' +
+    f.versoes.map(v => `<option value="a:${v.id}">Apagar “${v.nome.replace(/</g, '&lt;')}”</option>`).join('') + '</optgroup>';
+  sv.onchange = () => {
+    const [op, id] = sv.value.split(':'), v = f.versoes.find(x => x.id === id); if (!v) return;
+    if (op === 'u') { aplicaConteudo(f, v.c); aviso('Usando a versão “' + v.nome + '”.'); mudou(true); }
+    else if (confirm('Apagar a versão “' + v.nome + '”?')) { f.versoes = f.versoes.filter(x => x !== v); aviso('Versão apagada.'); mudou(); }
+    desenha();
+  };
+  A.append(sv);
+}
+function renomeiaFaixa(f, el) {
+  const i = document.createElement('input'); i.className = 'nome-ed'; i.value = f.nome; i.maxLength = 30; i.setAttribute('aria-label', 'Nome da faixa');
+  el.replaceWith(i); i.focus(); i.select();
+  let feito = false;
+  const fim = ok => { if (feito) return; feito = true; if (ok) { const n = i.value.trim().slice(0, 30); if (n && n !== f.nome) { f.nome = n; mudou(); } } desenha(); };
+  i.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); fim(true); } else if (e.key === 'Escape') fim(false); });
+  i.addEventListener('blur', () => fim(true));
+  i.addEventListener('click', e => e.stopPropagation());
+}
 $('edFecha').addEventListener('click', () => { EST.sel = null; EST.selReg = null; desenha(); });
 function divide(f) {
   const r = f.regioes.find(x => x.id === EST.selReg); if (!r) return;
@@ -536,6 +582,7 @@ document.querySelectorAll('#folhaAdd [data-add]').forEach(b => b.addEventListene
   if (t === 'voz') { f = novaFaixa('audio', null, null); f.voz = true; f.nome = 'Voz ' + (EST.p.faixas.filter(x => x.voz).length + 1); f.fx = { ...fxPadrao(), ...PRESETS.estudio, preset: 'estudio' }; delete f.fx.nome; }
   else if (t === 'bateria') { f = novaFaixa('bateria'); aplicaRitmo(f, 'samba'); }
   else f = novaFaixa('midi', t);
+  if (f.tipo !== 'audio' && !f.original) f.original = conteudoFaixa(f);
   EST.p.faixas.push(f); EST.sel = f.id; EST.selReg = null; mudou(true); desenha();
   aviso(t === 'voz' ? 'Faixa de voz pronta. Toque no botão vermelho para gravar.' : t === 'bateria' ? 'Bateria criada com ritmo de samba. Troque o ritmo ou toque nos quadrados.' : 'Toque na grade para escrever notas; toque numa nota para apagar.');
 }));
@@ -660,7 +707,7 @@ function projetoExemplo() {
     iv.forEach(d => { pi.notas.push({ p: r + 12 + d, t: c * 4, d: 1.5, v: 0.6 }); pi.notas.push({ p: r + 12 + d, t: c * 4 + 2.5, d: 1.5, v: 0.5 }); });
     bx.notas.push({ p: r - 12, t: c * 4, d: 1, v: 0.9 }, { p: r - 12 + 7, t: c * 4 + 2, d: 1, v: 0.8 }, { p: r - 12, t: c * 4 + 3, d: 0.5, v: 0.7 });
   }
-  pi.fx.reverb = 0.25;
+  pi.fx.reverb = 0.25; pi.original = conteudoFaixa(pi); bx.original = conteudoFaixa(bx);
   const voz = novaFaixa('audio', null, 'Voz 1'); voz.voz = true; voz.fx = { ...fxPadrao(), ...PRESETS.estudio, preset: 'estudio' }; delete voz.fx.nome; p.faixas.push(voz);
   EST.p = antes;
   return p;

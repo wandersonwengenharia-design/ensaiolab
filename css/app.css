@@ -64,6 +64,8 @@ svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-l
 .cab::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--cor)}
 .cab.sel{background:var(--painel2)}
 .cab .nome{font-size:12px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cab .nome{text-decoration:underline dotted #4a5568;text-underline-offset:3px}
+.cab .nome-ed{width:100%;font-size:12px;font-weight:700;background:var(--fundo);border:1px solid var(--acento);border-radius:6px;padding:2px 4px;color:var(--tinta)}
 .cab .tipo{font-size:10px;color:var(--suave)}
 .cab .ms{display:flex;gap:4px}
 .cab .ms button{flex:1;height:24px;border-radius:6px;border:0;background:var(--fundo);color:var(--suave);font-size:11px;font-weight:700;cursor:pointer;padding:0}

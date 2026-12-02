@@ -17,6 +17,13 @@ const Grav = {
   stream: null, fonte: null, no: null, saida: null, modulo: false, blocos: [], ativo: false, inicio: 0, pos: 0, iniQ: 0,
   faixa: null, regEl: null, sr: 48000, lat: 0, pk: [], nivel: 0, soltaT: 0, ultimoDesenho: 0, contando: false,
 
+  async temSinal() {
+    this.teste = true; this.blocos = [];
+    await new Promise(r => setTimeout(r, 450));
+    this.teste = false;
+    const ok = this.blocos.some(bl => { for (let i = 0; i < bl.d.length; i += 7) if (bl.d[i] !== 0) return true; return false; });
+    this.blocos = []; return ok || !this.blocosRecebidos;
+  },
   latencia() {
     if (!CONF.latAuto) return CONF.latMs / 1000;
     const c = Tone.context.rawContext, tr = this.stream && this.stream.getAudioTracks()[0];
@@ -40,10 +47,10 @@ const Grav = {
     this.stream = null; sessaoAudio('playback');
   },
   async montaCaptura() {
-    const ctx = Tone.context; this.sr = ctx.sampleRate; this.blocos = [];
+    const ctx = Tone.context; this.sr = ctx.sampleRate; this.blocos = []; this.blocosRecebidos = false;
     this.fonte = ctx.createMediaStreamSource(this.stream);
     this.saida = ctx.createGain(); this.saida.gain.value = 0; this.saida.connect(ctx.rawContext.destination);
-    const recebe = (t, d) => { if (this.ativo || this.contando) { this.blocos.push({ t, d }); this.acumula(t, d); } };
+    const recebe = (t, d) => { this.blocosRecebidos = true; if (this.teste) { this.blocos.push({ t, d }); return; } if (this.ativo || this.contando) { this.blocos.push({ t, d }); this.acumula(t, d); } };
     try {
       if (!this.modulo) { const url = URL.createObjectURL(new Blob([CAPTURA_JS], { type: 'text/javascript' })); await ctx.addAudioWorkletModule(url, 'ensaiolab-captura'); this.modulo = true; }
       this.no = ctx.createAudioWorkletNode('ensaiolab-captura', { numberOfInputs: 1, numberOfOutputs: 1, channelCount: 1, channelCountMode: 'explicit' });
@@ -88,6 +95,9 @@ const Grav = {
       await iniciaContexto();
       await this.preparaMic();
       await this.montaCaptura();
+      // iPhone: às vezes o microfone começa entregando silêncio absoluto. Testa e reabre uma vez.
+      if (!(await this.temSinal())) { this.desmontaCaptura(); this.soltaMic(); await iniciaContexto(); await this.preparaMic(); await this.montaCaptura(); this.semSinal = !(await this.temSinal()); }
+      else this.semSinal = false;
     } catch (e) { this.desmontaCaptura(); this.erroMic(e); desenha(); return; }
     this.pk = []; this.inicio = 0; this.nivel = 0; this.lat = this.latencia(); this.contando = true;
     EST.gravando = true; $('bGravar').classList.add('ativo'); $('bGravar').setAttribute('aria-label', 'Parar gravação');
@@ -161,7 +171,7 @@ const Grav = {
       f.regioes.push(r); EST.selReg = r.id; EST.sel = f.id;
       garantaTamanho(); desenha(); mudou();
       await Armazem.gravarAudio({ id, buf: wav([x], sr), tipo: 'audio/wav', nome });
-      aviso(pico < 0.02 ? 'Gravado, mas o som veio muito baixo. Confira se o microfone está liberado e perto da boca.' : 'Gravado ' + mmss(len / sr, true) + ' na faixa “' + f.nome + '”. Toque ▶ para ouvir ou desfaça para tentar de novo.');
+      aviso(pico === 0 ? 'A gravação veio muda: o iPhone não entregou o som do microfone. Feche o app (deslize para cima), abra de novo e grave outra vez. Se repetir, confira em Ajustes › Safari › Microfone.' : pico < 0.02 ? 'Gravado, mas o som veio muito baixo. Confira se o microfone está liberado e perto da boca.' : 'Gravado ' + mmss(len / sr, true) + ' na faixa “' + f.nome + '”. Toque ▶ para ouvir ou desfaça para tentar de novo.');
     } catch (e) { aviso('Não consegui guardar a gravação: ' + String(e && (e.message || e.name) || e).slice(0, 80), true); }
   },
   encerra() {
