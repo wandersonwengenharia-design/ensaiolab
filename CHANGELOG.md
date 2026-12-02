@@ -1,0 +1,100 @@
+# CHANGELOG — EnsaioLab
+
+Plataforma de ensaio e produção musical que complementa o leitor de partituras e cifras.
+
+- **App instalável (a partir da Rev. 03):** este repositório, publicado pelo GitHub Pages.
+- **Versão claude.ai (Rev. 00–02):** https://claude.ai/artifact/8zLA4szb64oNe8fxUWGLHR. Continua no ar e não foi alterada.
+
+## Rev. 03 — 02/12/2026 — App próprio, gravação e afinador
+### Novo
+- **App próprio, fora do claude.ai.** Abre no navegador e pode ser instalado na tela de início do iPhone (Safari › Compartilhar › Adicionar à Tela de Início). Funciona sem internet depois da primeira abertura.
+- **Gravação pelo microfone do celular** enquanto a base toca no fone:
+  - botão vermelho grande na barra de baixo;
+  - contagem opcional de 1 compasso;
+  - painel de gravação com a onda ao vivo, o tempo e o nível do microfone;
+  - o trecho gravado cresce na linha do tempo durante a gravação.
+- **Sincronia da gravação**: compensação automática da latência do aparelho e ajuste manual (0–400 ms) em Ajustes.
+- **Gravação nunca apaga a anterior**: se a faixa já tem som dali para a frente, a nova tomada vai para uma faixa nova (Voz 2, Voz 3…).
+- **Estúdio redesenhado para celular**: barra de baixo com Ajustes, Desfazer, Início, Gravar, Tocar/Pausar, Refazer e Metrônomo; opções da faixa em painéis que sobem de baixo.
+- **Desfazer / refazer** com até 80 passos (também Ctrl+Z e Ctrl+Shift+Z no computador).
+- **Bolinhas para cortar o começo e o fim** de um trecho selecionado. Também: dividir no cursor, duplicar e apagar trecho.
+- **Efeitos prontos de voz**: Natural, Voz de estúdio, Brilhante, Quente, Eco, Catedral, Rádio antigo e Telefone. Ajuste fino de grave, médio, agudo, compressor, eco e reverb.
+- **Afinador**:
+  - modo cromático e cordas de violão, cavaquinho (Ré-Sol-Si-Ré), bandolim, ukulele e contrabaixo;
+  - agulha de ±50 cents, nomes das notas em português e Lá de referência ajustável (415–466 Hz).
+- **Exportar** a mixagem completa ou só a base (sem as faixas de voz) em WAV. No iPhone abre a folha de compartilhar (Salvar em Arquivos, WhatsApp…).
+- **Lista de projetos com lixeira**: restaurar, ou apagar de vez (os áudios que nenhum outro projeto usa são apagados junto).
+- Projeto de exemplo (samba em Dó) já com uma faixa de voz pronta para gravar.
+- Identidade visual e ícone próprios (verde-azulado e vermelho de gravação).
+
+### Dados
+- Projetos e gravações ficam **no próprio aparelho**: banco `ensaiolab`, depósitos `projetos` e `audios`. Os áudios são guardados como ArrayBuffer, não como Blob, porque o Safari perde Blobs no IndexedDB.
+- O app pede ao navegador armazenamento persistente.
+- Os nomes do banco e dos depósitos são permanentes. Revisões futuras só acrescentam campos.
+- O formato do projeto é compatível com os projetos de estúdio da Rev. 02, o que prepara a importação prevista para a Rev. 05.
+- A versão claude.ai e os dados salvos nela não foram tocados.
+
+### Limitações conhecidas
+- Ainda não há colaboração com parceiros nem nuvem; ficam para a Rev. 04 (Supabase).
+- Partitura e cifra continuam na versão claude.ai; a decisão fica para a Rev. 05.
+- O microfone só funciona pelo endereço https (GitHub Pages) ou localhost.
+- Fone Bluetooth atrasa o som em 150–300 ms. Use fone com fio ou corrija em Ajustes › Ajuste manual da sincronia.
+
+### Testes (Chromium, tela de iPhone 13, microfone simulado)
+- Gravação com e sem contagem, duas tomadas seguidas (a segunda foi para a faixa nova) e reprodução das gravações.
+- Desfazer e refazer da gravação; corte pela bolinha direita (2,97 s → 2,03 s).
+- Efeito pronto "Catedral"; exportar a base em WAV (44,1 kHz).
+- Detecção de altura do afinador com sinais de 82,41 / 110 / 146,8 / 293,7 / 440 / 659,3 Hz, todos com erro abaixo de 0,1 Hz.
+- O projeto continua salvo depois de recarregar a página. Nenhum erro no console.
+- **Ainda não testado num iPhone real.**
+
+
+## Rev. 02 — 02/12/2026 — Estúdio
+### Novo
+- Aba **Estúdio** (Biblioteca · Estúdio · Projeto): linha do tempo em compassos, régua, cursor, zoom e várias faixas.
+- **Faixas de áudio**: importar WAV/MP3/M4A/OGG/FLAC/MP4/MOV (até 50 MB); arrastar trecho (encaixa em colcheias); cortar no cursor; apagar trecho; forma de onda.
+- **Instrumentos virtuais**: piano, baixo, cordas e synth; grade de notas (C2–C6) com duração escolhida; tocar ao escrever.
+- **Bateria por passos**: bumbo, surdo, caixa, chimbal, pandeiro e tamborim; padrões Samba, Pagode, Pop/rock, Balada e Vazio; o compasso se repete na música inteira.
+- **Mixer**: mudo, solo, volume e pan por faixa; efeitos grave/médio/agudo (±12 dB), delay e reverb; volume geral.
+- **Ensaio no Estúdio**: BPM, compasso (4/4, 3/4, 2/4, 6/8), tom, metrônomo com contagem de 1 compasso, repetição de trecho arrastando na régua.
+- **Exportar WAV** estéreo 44,1 kHz da mixagem (base para gravar no celular e importar de volta).
+- **Abrir no Estúdio**: partitura MusicXML vira faixa de piano; cifra de áudio vira faixa de áudio com o BPM e o tom detectados.
+- Projetos de estúdio na Biblioteca (filtro Estúdio) com rascunho automático, versões e lixeira; áudio das faixas guardado no aparelho e na conta (cópia compacta) para abrir em outro aparelho.
+### Limitações conhecidas
+- Sem gravação direta: o claude.ai não libera o microfone para o app. Grave no gravador do celular e importe.
+- Áudio baixado da conta em outro aparelho tem qualidade reduzida (16 kHz); o arquivo original fica só no aparelho onde foi importado.
+- MIDI ainda não importa (Rev. 03).
+### Preservação de dados
+- Nada foi migrado; partituras, cifras, letras e versões da Rev. 01 continuam iguais.
+### Testes
+- Exemplo (samba em Dó: bateria, piano, baixo) tocando; edição de notas e da bateria; importar áudio; mover e cortar trecho; efeitos; exportar WAV (sinal com pico 18989/32767); reabrir pela Biblioteca; abrir no Estúdio a partir de partitura e de cifra; projeto com áudio aberto em "outro aparelho" baixando da conta.
+- Regressão: partitura, cifras, correção de acordes, versões e lixeira (Rev. 01), sincronização computador → celular.
+
+## Rev. 01 — 02/12/2026
+### Novo
+- Nome do app: **EnsaioLab** (título, barra superior, capa). Selo "Rev. 01" na barra abre as novidades.
+- Abas internas **Biblioteca · Projeto** (sem rotas de servidor). Cada partitura ou cifra é um projeto.
+- Biblioteca única com busca e filtros **Todos · Partituras · Cifras · Lixeira**, com contagem e etiqueta de tipo.
+- **Lixeira**: excluir move para a lixeira; dá para **Restaurar** ou **Apagar de vez**. Importar de novo um arquivo que está na lixeira o restaura.
+- **Versões** (botão de relógio ou Ctrl+S): o rascunho continua salvo automaticamente; "Salvar versão" cria um ponto do histórico (com nome opcional). Botão desabilitado quando não há alterações. Restaurar guarda antes o rascunho alterado.
+- Botão **+** único importa qualquer formato e abre o projeto certo: MusicXML (.xml/.mxl, até 10 MB), PDF (até 20 MB, 15 páginas), foto (até 20 MB), áudio/vídeo MP3/M4A/WAV/MP4/MOV (até 50 MB). MIDI (até 2 MB) mostra aviso: chega na Rev. 03.
+### Preservação de dados
+- Chaves internas de armazenamento mantidas ("leitor-partituras", "leitor.*" e caminhos da conta): nenhum dado migrado ou regravado.
+- Partituras e cifras existentes aparecem como projetos (sem versões salvas até o primeiro "Salvar versão"). Letras, correções e áudio na conta continuam valendo.
+### Alterado (aprovado)
+- Abas "Partitura · Cifras · Biblioteca" → "Biblioteca · Projeto".
+- Exclusão deixou de apagar na hora (agora vai para a lixeira).
+### Testes
+- Importação de MusicXML e WAV no mesmo + (roteamento para partitura/cifra), filtros e contagens, salvar versão, correção de acorde, salvar 2ª versão, restaurar a 1ª (acorde voltou de Am7 para Am), lixeira e restauração, limite de 50 MB, nos modos conta (simulada) e aparelho.
+- Regressão: partitura (play, avançar/voltar, arrastar), correção de acordes, sincronização computador → celular, áudio na conta, play no celular.
+
+## Rev. 00 — até 02/12/2026 (Leitor de Partituras)
+- Leitor de MusicXML com som, cursor nota a nota, teclado e braço (violão, cavaquinho, bandolim).
+- PDF/foto convertidos em MusicXML pelo Claude.
+- Cifras de áudio: acordes, tom e andamento detectados; diagramas; correção manual; capo, tom, velocidade, loop.
+- Letra transcrita no computador (Whisper) e sincronizada com a cifra; exportação em PDF/PNG.
+- Biblioteca na conta do claude.ai, áudio na conta, sincronização entre aparelhos.
+
+## Próximas revisões
+- Rev. 03: importação de **MIDI**, desfazer/refazer, ajustar o fim dos trechos arrastando, letra/cifra visível no Estúdio, transposição de faixas MIDI pelo tom.
+- Depois: colaboração e bandas (exigem armazenamento compartilhado).
