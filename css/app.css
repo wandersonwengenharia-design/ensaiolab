@@ -194,3 +194,18 @@ input[type=range]{accent-color:var(--acento);min-width:0}
 .atualiza{position:fixed;left:12px;right:12px;top:calc(8px + var(--seg-top));z-index:31;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:12px;background:var(--painel2);border:1px solid var(--acento)}
 
 @media(min-width:760px){:root{--cab:150px;--pista:76px}.cab .nome{font-size:13px}}
+
+/* ---------- Rev. 05: conta, nuvem e parceiros ---------- */
+.conta-btn{position:relative}
+.conta-btn i{position:absolute;right:7px;top:7px;width:9px;height:9px;border-radius:50%;background:var(--acento);border:2px solid var(--painel)}
+#folhaConta .cfg label{grid-template-columns:80px 1fr}
+#folhaConta input:not([type=checkbox]){background:var(--painel2);border:1px solid var(--linha);border-radius:10px;min-height:42px;padding:0 10px;font-size:16px;min-width:0;width:100%}
+#folhaConta .filtro{margin:6px 0}
+#contaErro{color:#ffb3a8}
+#nuvemEstado{color:var(--acento)}
+.lista .secao{background:none;border:0;padding:14px 2px 2px;font-size:12px;color:var(--suave);text-transform:uppercase;letter-spacing:.6px}
+.lista li.nuvem{border-style:dashed}
+.parc .lista li{padding:8px 10px}
+.parc .lista{margin-bottom:6px}
+.link-conv{width:100%;margin-top:8px;background:var(--fundo);border:1px solid var(--linha);border-radius:8px;padding:8px;font:13px ui-monospace,monospace;color:var(--acento2)}
+.est-nome>span{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}

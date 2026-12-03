@@ -168,6 +168,9 @@ async function carregaAudios() {
   for (const [id, info] of Object.entries(EST.p.audios)) {
     if (EST.buf[id]) continue;
     try { const r = await Armazem.lerAudio(id); if (r && r.buf) { usaAudio(id, await decodifica(r.buf)); continue; } } catch (e) {}
+    if (typeof Nuvem !== 'undefined' && Nuvem.ehNuvem) {
+      try { aviso('Baixando “' + info.nome + '” da nuvem…', true); const b = await Nuvem.baixaAudio(id); if (b) { usaAudio(id, await decodifica(b)); $('msg').hidden = true; continue; } } catch (e) {}
+    }
     falta.push(info.nome);
   }
   if (falta.length) aviso('Áudio que não está neste aparelho: ' + falta.join(', ') + '. Importe o arquivo de novo na faixa.', true);
@@ -647,7 +650,7 @@ const Hist = {
     const sel = EST.sel; EST.p = normaliza(JSON.parse(j));
     if (!EST.p.faixas.some(f => f.id === sel)) EST.sel = null;
     if (EST.selReg && !EST.p.faixas.some(f => f.regioes.some(r => r.id === EST.selReg))) EST.selReg = null;
-    garantaTamanho(); desenha(); salva(); reinicia(); this.botoes();
+    garantaTamanho(); desenha(); salva(); if (typeof Nuvem !== 'undefined') Nuvem.agenda(); reinicia(); this.botoes();
   },
   desfaz() { if (EST.gravando) return; this.grava(); if (this.i <= 0) return; this.i--; this.aplica(this.pilha[this.i]); aviso('Desfeito.'); },
   refaz() { if (EST.gravando) return; if (this.i >= this.pilha.length - 1) return; this.i++; this.aplica(this.pilha[this.i]); aviso('Refeito.'); },
@@ -662,6 +665,7 @@ function mudou(reiniciar) {
   if (!EST.p) return;
   $('salvo').textContent = 'Salvando…';
   Hist.marca();
+  if (typeof Nuvem !== 'undefined') Nuvem.agenda();
   clearTimeout(EST.salvarT); EST.salvarT = setTimeout(salva, 800);
   if (reiniciar && EST.play && !EST.gravando) reinicia();
 }
@@ -672,7 +676,7 @@ function resumo(p) {
 function salva() {
   clearTimeout(EST.salvarT);
   const p = EST.p; if (!p || !EST.id) return filaSalvar;
-  const reg = { id: EST.id, titulo: p.titulo, criado: EST.criado || Date.now(), editado: Date.now(), excluido: false, resumo: resumo(p), p: JSON.parse(JSON.stringify(p)) };
+  const reg = { id: EST.id, titulo: p.titulo, criado: EST.criado || Date.now(), editado: Date.now(), excluido: false, resumo: resumo(p), p: JSON.parse(JSON.stringify(p)), nuvem: typeof Nuvem !== 'undefined' ? Nuvem.metaPara(EST.id) : undefined };
   filaSalvar = filaSalvar.then(async () => {
     try { await Armazem.gravar(reg); $('salvo').textContent = 'Salvo às ' + new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }); }
     catch (e) { $('salvo').textContent = 'Não foi possível salvar (' + String(e && e.name || e).slice(0, 40) + ')'; }
@@ -690,9 +694,10 @@ function abreProjeto(reg) {
   $('salvo').textContent = 'Salvo no aparelho';
   App.mostra('telaEstudio');
   desenha(); $('linha').scrollLeft = 0;
-  if (Object.keys(EST.p.audios).length) carregaAudios();
+  if (typeof Nuvem !== 'undefined') Nuvem.abre(reg).then(() => { if (Object.keys(EST.p.audios).some(h => !EST.buf[h])) carregaAudios(); });
+  else if (Object.keys(EST.p.audios).length) carregaAudios();
 }
-function fechaProjeto() { para(); salva(); EST.p = null; EST.id = null; }
+function fechaProjeto() { para(); salva(); if (typeof Nuvem !== 'undefined') Nuvem.fecha(); EST.p = null; EST.id = null; }
 
 // ---------- exemplo ----------
 function projetoExemplo() {

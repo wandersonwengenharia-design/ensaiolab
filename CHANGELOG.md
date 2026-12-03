@@ -5,6 +5,46 @@ Plataforma de ensaio e produção musical que complementa o leitor de partituras
 - **App instalável (a partir da Rev. 03):** este repositório, publicado pelo GitHub Pages.
 - **Versão claude.ai (Rev. 00–02):** https://claude.ai/artifact/8zLA4szb64oNe8fxUWGLHR. Continua no ar e não foi alterada.
 
+## Rev. 05 — 03/12/2026 — Parceiros e nuvem (Supabase)
+### Novo
+- **Conta** (ícone de pessoa na tela de projetos): criar conta ou entrar com e-mail e senha. Sem conta, o app continua funcionando só no aparelho, como antes.
+- **Enviar projeto para a nuvem**: no estúdio, ícone de parceiros › *Enviar para a nuvem*. Os áudios gravados ou importados também sobem.
+- **Convidar parceiros por link** (WhatsApp): *Convidar para editar* ou *Convidar só para ouvir*. O link vale 7 dias e até 10 pessoas. Quem abre o link cria a conta e já entra no projeto.
+- **Edição em conjunto, em tempo real**:
+  - a alteração de um parceiro aparece nos outros aparelhos em poucos segundos, com o aviso "Fulano alterou o projeto";
+  - a mesclagem é feita faixa a faixa, então quem mexe em faixas diferentes não perde nada;
+  - se duas pessoas mexem na mesma faixa ao mesmo tempo, fica a versão de quem salvou por último, e a outra pode ser recuperada pelo histórico.
+- **Histórico de versões com autor**:
+  - o app guarda uma versão automática a cada 10 minutos de edição;
+  - o botão *Salvar versão do projeto* guarda uma versão com nome;
+  - cada versão mostra quem salvou e quando, e tem o botão *Restaurar*.
+- **Participantes**: lista com o dono e os parceiros. O dono pode remover um parceiro; o parceiro pode sair do projeto.
+- **Projetos na nuvem que não estão no aparelho** (seus, feitos em outro celular, ou compartilhados com você) aparecem na lista em "Na nuvem". Um toque baixa o projeto.
+- Situação da nuvem ao lado de "Salvo às…": *enviando…*, *na nuvem ✓* ou *não enviado*. Sem internet, o app tenta de novo sozinho.
+### Banco de dados (pasta `supabase/`)
+- `01-esquema.sql` cria:
+  - as tabelas `projetos`, `membros`, `convites` e `historico`;
+  - regras de segurança por linha: cada pessoa só vê os projetos dela e os que foram compartilhados com ela;
+  - o aceite de convite protegido por código;
+  - o tempo real e a pasta de áudios `audios`, com as mesmas regras.
+- A chave usada no app é a **pública** (publishable). A chave secreta e a senha do banco não estão no app nem no repositório.
+### Dados
+- Os projetos continuam salvos primeiro no aparelho (funciona sem internet). Cada projeto da nuvem guarda no aparelho a última versão em comum, usada na mesclagem.
+- Nada da Rev. 04 foi apagado. Um projeto só vai para a nuvem quando você toca em *Enviar para a nuvem*.
+### Testes (Chromium, tela de iPhone 13, Supabase simulado com dois usuários)
+- Ana cria a conta, grava, envia para a nuvem (projeto + áudio) e gera o convite.
+- Bruno abre o link, cria a conta e entra no projeto com o áudio baixado.
+- Edição simultânea: Ana renomeou a bateria enquanto Bruno criou "Piano do Bruno"; as duas mudanças ficaram nos dois aparelhos.
+  - **Erro achado e corrigido antes da entrega:** a faixa nova do parceiro sumia na mesclagem.
+- Aviso "Bruno alterou o projeto"; histórico com autor; lista de participantes; projeto aparece na lista do Bruno.
+- Regras de mesclagem testadas separadamente:
+  - faixa mexida dos dois lados: fica a local;
+  - faixa apagada lá e intocada aqui: sai;
+  - faixa apagada aqui e mexida lá: fica.
+- O script SQL passou no verificador de sintaxe do PostgreSQL (56 comandos).
+- Teste sem conta (Rev. 03/04) repetido, sem erros.
+- **Não testado contra o Supabase real**: a rede deste ambiente bloqueia o endereço do Supabase. Primeiro teste real fica com você.
+
 ## Rev. 04 — 02/12/2026 — Versões de faixa e nome na lateral
 ### Novo
 - **Bateria e instrumentos virtuais** (piano, baixo, cordas, synth) ganharam três controles no editor:

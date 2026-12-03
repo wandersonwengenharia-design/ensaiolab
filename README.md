@@ -9,6 +9,11 @@ No iPhone: abra o link no Safari › botão Compartilhar › **Adicionar à Tela
 - Revisões e mudanças: [CHANGELOG.md](CHANGELOG.md)
 - Os projetos ficam salvos no próprio aparelho (IndexedDB). Antes de trocar de celular ou apagar os dados do Safari, exporte o que for importante.
 
+## Nuvem e parceiros (Supabase)
+1. Supabase › **SQL Editor** › *New query* › colar o conteúdo de [`supabase/01-esquema.sql`](supabase/01-esquema.sql) › **Run**.
+2. Supabase › **Authentication › Sign In / Providers › Email** › desligar **Confirm email** (o e-mail grátis do Supabase só entrega para membros da equipe; sem isso os parceiros não conseguem criar conta).
+3. Nunca coloque a chave `service_role`/secret no app.
+
 ## Estrutura
 | Arquivo | Função |
 |---|---|
@@ -19,8 +24,11 @@ No iPhone: abra o link no Safari › botão Compartilhar › **Adicionar à Tela
 | `js/estudio.js` | faixas, mixagem, edição, desfazer/refazer, exportação |
 | `js/gravacao.js` | gravação pelo microfone sincronizada com a base |
 | `js/afinador.js` | afinador (método YIN) |
-| `js/app.js` | lista de projetos, lixeira, instalação e atualização |
+| `js/nuvem.js` | conta, sincronização, mesclagem, convites e histórico (Supabase) |
+| `js/app.js` | lista de projetos, lixeira, conta, parceiros, instalação e atualização |
+| `supabase/01-esquema.sql` | tabelas e regras de segurança do banco |
 | `sw.js`, `manifest.webmanifest` | funcionamento offline e instalação |
 | `vendor/Tone.js` | Tone.js 14.8.49 (licença MIT, ver `vendor/Tone.LICENSE.md`) |
+| `vendor/supabase.js` | supabase-js 2.119.1 (licença MIT, ver `vendor/supabase.LICENSE`) |
 
 A cada revisão: atualizar `REV` em `js/base.js` e em `sw.js` e registrar a revisão no CHANGELOG.

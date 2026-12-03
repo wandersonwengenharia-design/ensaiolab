@@ -180,7 +180,8 @@ const Grav = {
     document.body.classList.remove('gravando'); $('painelGrav').hidden = true; $('pgContagem').hidden = true;
     if (this.regEl) { this.regEl.remove(); this.regEl = null; }
     iconePlay();
-    clearTimeout(this.soltaT); this.soltaT = setTimeout(() => this.soltaMic(), 90000);   // mantém o microfone 1min30 para regravar sem nova permissão
+    clearTimeout(this.soltaT); this.soltaT = setTimeout(() => this.soltaMic(), 90000);
+    if (typeof Nuvem !== 'undefined') setTimeout(() => Nuvem.depoisDeGravar(), 300);   // mantém o microfone 1min30 para regravar sem nova permissão
   },
   erroMic(e) {
     const n = e && e.name;
