@@ -7,13 +7,16 @@ const Armazem = (() => {
   let dbP = null;
   function db() {
     return dbP ||= new Promise((ok, err) => {
-      const r = indexedDB.open('ensaiolab', 1);
+      // v2 (Rev. 07): acrescenta o depósito "biblioteca" (partituras e cifras). Os depósitos antigos ficam intactos.
+      const r = indexedDB.open('ensaiolab', 2);
       r.onupgradeneeded = () => {
         const d = r.result;
         if (!d.objectStoreNames.contains('projetos')) d.createObjectStore('projetos', { keyPath: 'id' });
         if (!d.objectStoreNames.contains('audios')) d.createObjectStore('audios', { keyPath: 'id' });
+        if (!d.objectStoreNames.contains('biblioteca')) d.createObjectStore('biblioteca', { keyPath: 'id' });
       };
-      r.onsuccess = () => ok(r.result);
+      r.onblocked = () => { try { aviso('Feche as outras abas do EnsaioLab para terminar a atualização.', true); } catch (e) {} };
+      r.onsuccess = () => { r.result.onversionchange = () => { r.result.close(); dbP = null; }; ok(r.result); };
       r.onerror = () => err(r.error);
     });
   }
@@ -35,6 +38,12 @@ const Armazem = (() => {
     gravarAudio: reg => op('audios', 'readwrite', st => st.put(reg)),
     apagarAudio: id => op('audios', 'readwrite', st => st.delete(id)),
     chavesAudio: () => op('audios', 'readonly', st => st.getAllKeys()),
+    // biblioteca (Rev. 07): { id, tipo:'partitura'|'cifra', titulo, arquivo, origem, criado, aberto, editado, excluido,
+    //   compassos, dur, tom, letra, conteudo: <MusicXML ou JSON da cifra>, audioId, versoes:[{n,em,rotulo,conteudo}], alterado }
+    bibListar: () => op('biblioteca', 'readonly', st => st.getAll()),
+    bibLer: id => op('biblioteca', 'readonly', st => st.get(id)),
+    bibGravar: reg => op('biblioteca', 'readwrite', st => st.put(reg)),
+    bibApagar: id => op('biblioteca', 'readwrite', st => st.delete(id)),
     async espaco() {
       try { const e = await navigator.storage.estimate(); return e; } catch (e) { return null; }
     },

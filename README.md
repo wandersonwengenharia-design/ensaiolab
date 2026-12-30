@@ -24,6 +24,9 @@ No iPhone: abra o link no Safari › botão Compartilhar › **Adicionar à Tela
 | `js/estudio.js` | faixas, mixagem, edição, desfazer/refazer, exportação |
 | `js/gravacao.js` | gravação pelo microfone sincronizada com a base |
 | `js/ferramentas.js` | barra de status, mixer com medidores e acordes do tom (Rev. 06) |
+| `js/partitura.js` | partitura tocando: MusicXML, cursor, teclado e braços de corda (Rev. 07) |
+| `js/cifra.js` | cifra do áudio, diagramas, correção, letra com cifra e exportação PDF/PNG (Rev. 07) |
+| `js/biblioteca.js` | abas da biblioteca, lixeira, versões e importação do backup (Rev. 07) |
 | `js/afinador.js` | afinador (método YIN) |
 | `js/nuvem.js` | conta, sincronização, mesclagem, convites e histórico (Supabase) |
 | `js/app.js` | lista de projetos, lixeira, conta, parceiros, instalação e atualização |
@@ -32,5 +35,7 @@ No iPhone: abra o link no Safari › botão Compartilhar › **Adicionar à Tela
 | `vendor/Tone.js` | Tone.js 14.8.49 (licença MIT, ver `vendor/Tone.LICENSE.md`) |
 | `fonts/` | Jost e JetBrains Mono (SIL OFL, ver `fonts/*.LICENSE`) |
 | `vendor/supabase.js` | supabase-js 2.119.1 (licença MIT, ver `vendor/supabase.LICENSE`) |
+| `vendor/osmd.js` | OpenSheetMusicDisplay 1.9.0 (licença BSD-3-Clause, ver `vendor/osmd.LICENSE`) |
+| `vendor/jspdf.js` | jsPDF 4.2.1 (licença MIT, ver `vendor/jspdf.LICENSE`) |
 
 A cada revisão: atualizar `REV` em `js/base.js` e em `sw.js` e registrar a revisão no CHANGELOG.

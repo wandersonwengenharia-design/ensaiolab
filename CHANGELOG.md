@@ -5,6 +5,38 @@ Plataforma de ensaio e produção musical que complementa o leitor de partituras
 - **App instalável (a partir da Rev. 03):** este repositório, publicado pelo GitHub Pages.
 - **Versão claude.ai (Rev. 00–02):** https://claude.ai/artifact/8zLA4szb64oNe8fxUWGLHR. Continua no ar e não foi alterada.
 
+## Rev. 07 — 30/12/2026 — Partituras e cifras dentro do EnsaioLab
+### Novo
+- **Biblioteca na tela inicial**, com as abas *Estúdio*, *Partituras*, *Cifras* e *Lixeira*, e um campo de busca. Partituras e cifras podem ser renomeadas, ir para a lixeira, ser restauradas ou apagadas de vez.
+- **Partitura tocando** (aba *Partituras*):
+  - abre arquivos MusicXML (`.musicxml`, `.xml` e `.mxl`);
+  - toca nota por nota, com o cursor e a nota atual em vermelho; a página rola sozinha;
+  - ajusta andamento e timbre (piano, cordas dedilhadas, cordas, órgão, flauta) e liga o metrônomo;
+  - a barra de posição pode ser arrastada, e há botões de compasso anterior e seguinte;
+  - mostra as notas no teclado ou no braço de violão, cavaquinho ou bandolim;
+  - tem zoom;
+  - o botão *Abrir no Estúdio* cria um projeto com a partitura como faixa de piano, pronta para gravar por cima.
+- **Cifra do áudio** (aba *Cifras*):
+  - escolha um áudio ou vídeo e os acordes, o tom e o andamento são tirados no próprio aparelho, sem enviar nada para a internet;
+  - três diagramas (anterior, atual, próximo) para violão, cavaquinho, bandolim ou teclado; toque num diagrama para ver outra posição;
+  - linha do tempo com os blocos de acordes e a forma de onda;
+  - ajustes de capotraste, tom (o áudio também muda de tom), velocidade, acordes básicos ou todos (7, 7M, °…), além de loop;
+  - *Corrigir* troca o acorde de um trecho, de todos os trechos iguais, ou de parte de um trecho; *Ouvir* toca o acorde escolhido;
+  - *Versões* guarda o estado anterior antes de cada correção, e qualquer versão pode ser restaurada;
+  - *Abrir no Estúdio* leva a música para um projeto novo como faixa de áudio.
+- **Letra com cifra**:
+  - cole a letra e sincronize tocando *Marcar* no começo de cada linha; trechos instrumentais também podem ser marcados;
+  - a letra aparece com os acordes em cima e acompanha a música;
+  - toque numa linha para ir até ela, ou toque e segure para corrigir o texto.
+- **Exportar a cifra em PDF ou imagem (PNG)**, com ou sem os diagramas e com a letra cifrada ou a sequência por compassos. No iPhone abre a folha de compartilhar (*Salvar em Arquivos*, WhatsApp…).
+- **Importar backup** (rodapé da tela inicial): traz de uma vez as partituras, as cifras (com o áudio e a letra) e os projetos de estúdio do app antigo do claude.ai. Importar o mesmo arquivo de novo não duplica nada.
+### Fica no claude.ai
+- A conversão de PDF ou foto em MusicXML e a transcrição automática da letra continuam no app antigo do claude.ai. Lá você converte ou transcreve, baixa o MusicXML ou copia a letra e traz para o EnsaioLab.
+### Mantido
+- Projetos, gravações, contas, parceiros e preferências das revisões anteriores continuam iguais. O banco do aparelho passou da versão 1 para a 2 só para **acrescentar** o depósito `biblioteca`; os depósitos `projetos` e `audios` não foram tocados.
+### Bibliotecas incluídas
+- OpenSheetMusicDisplay 1.9.0 (BSD-3-Clause) e jsPDF 4.2.1 (MIT), em `vendor/`, carregadas só quando você abre uma partitura ou exporta um PDF.
+
 ## Rev. 06 — 30/12/2026 — Visual de console e ferramentas do estúdio
 ### Novo
 - **Visual novo em todo o app** (projetos, estúdio, afinador, folhas): fundo verde-grafite, destaque menta, cantos retos e números em fonte monoespaçada, no estilo de um console de áudio. As fontes Jost e JetBrains Mono (licença SIL OFL, em `fonts/`) vão junto com o app e funcionam sem internet.

@@ -1,9 +1,9 @@
-// EnsaioLab · telas, lista de projetos, conta, parceiros, instalação e atualização (Rev. 05)
+// EnsaioLab · telas, lista de projetos, conta, parceiros, instalação e atualização (Rev. 07)
 'use strict';
 const App = {
   tela: 'telaProjetos', antesAfinador: 'telaProjetos', lixeira: false,
   mostra(id) {
-    ['telaProjetos', 'telaEstudio', 'telaAfinador'].forEach(t => { $(t).hidden = t !== id; });
+    ['telaProjetos', 'telaEstudio', 'telaAfinador', 'telaPartitura', 'telaCifra'].forEach(t => { $(t).hidden = t !== id; });
     this.tela = id; fechaFolhas(); $('msg').hidden = true;
   },
   async lista() {
@@ -77,7 +77,7 @@ const App = {
     $('contaPonto').hidden = !u;
     $('contaFora').hidden = !!u; $('contaDentro').hidden = !u;
     if (u) $('contaQuem').textContent = Nuvem.nome + ' (' + u.email + ')';
-    if (this.tela === 'telaProjetos') this.lista();
+    if (this.tela === 'telaProjetos') Bib.lista();
     if (!$('folhaParceiros').hidden) this.parceiros();
   },
   abreConta(dica, criar) {
@@ -210,7 +210,7 @@ const App = {
   },
   async infoEspaco() {
     const e = await Armazem.espaco();
-    $('infoArmaz').textContent = 'Projetos e gravações ficam salvos neste aparelho' + (e && e.usage != null ? ` (${(e.usage / 1048576).toFixed(1)} MB usados)` : '') + '. EnsaioLab Rev. ' + REV + '.';
+    $('infoArmaz').textContent = 'Projetos, partituras, cifras e gravações ficam salvos neste aparelho' + (e && e.usage != null ? ` (${(e.usage / 1048576).toFixed(1)} MB usados)` : '') + '. EnsaioLab Rev. ' + REV + '.';
   },
   async abreNovo(titulo, p) {
     const reg = { id: novoId('p'), titulo: titulo || 'Projeto novo', criado: Date.now(), editado: Date.now(), excluido: false, p: p || novoProjeto(titulo) };
@@ -224,15 +224,14 @@ const App = {
 $('novoProj').addEventListener('click', () => App.abreNovo('Projeto novo').then(() => aviso('Projeto criado. Toque no botão vermelho para gravar ou em “+ Faixa”.')));
 $('exemploProj').addEventListener('click', () => { const p = projetoExemplo(); App.abreNovo(p.titulo, p).then(() => aviso('Exemplo aberto: toque ▶ para ouvir, ou selecione “Voz 1” e toque no botão vermelho para cantar junto.')); });
 $('importaProj').addEventListener('click', () => { EST.alvoImport = null; if (EST.p) fechaProjeto(); $('arquivo').click(); });
-$('verAtivos').addEventListener('click', () => { App.lixeira = false; $('verAtivos').setAttribute('aria-pressed', 'true'); $('verLixeira').setAttribute('aria-pressed', 'false'); App.lista(); });
-$('verLixeira').addEventListener('click', () => { App.lixeira = true; $('verAtivos').setAttribute('aria-pressed', 'false'); $('verLixeira').setAttribute('aria-pressed', 'true'); App.lista(); });
-$('voltar').addEventListener('click', async () => { if (EST.gravando) return; await Nuvem.descarrega(); fechaProjeto(); await filaSalvar; App.mostra('telaProjetos'); App.lista(); });
+$('voltar').addEventListener('click', async () => { if (EST.gravando) return; await Nuvem.descarrega(); fechaProjeto(); await filaSalvar; App.mostra('telaProjetos'); Bib.lista(); });
 document.querySelectorAll('[data-abre-afinador]').forEach(b => b.addEventListener('click', () => {
   if (EST.gravando) return;
   if (EST.play) para();
+  PT.pausa(); Cifra.para();
   App.antesAfinador = App.tela; App.mostra('telaAfinador'); Afinador.liga();
 }));
-$('afVoltar').addEventListener('click', () => { Afinador.desliga(); App.mostra(App.antesAfinador); if (App.antesAfinador === 'telaProjetos') App.lista(); });
+$('afVoltar').addEventListener('click', () => { Afinador.desliga(); App.mostra(App.antesAfinador); if (App.antesAfinador === 'telaProjetos') Bib.lista(); });
 document.addEventListener('visibilitychange', () => { if (document.hidden && App.tela === 'telaAfinador') Afinador.desliga(); else if (!document.hidden && App.tela === 'telaAfinador') Afinador.liga(); });
 
 // ---------- instalação offline e aviso de nova revisão ----------
@@ -252,7 +251,7 @@ $('modoEntrar').addEventListener('click', () => App.trocaModo(false));
 $('modoCriar').addEventListener('click', () => App.trocaModo(true));
 $('contaOk').addEventListener('click', () => App.contaOk());
 $('contaSenha').addEventListener('keydown', e => { if (e.key === 'Enter') App.contaOk(); });
-$('contaSair').addEventListener('click', async () => { if (EST.p) fechaProjeto(); await Nuvem.sair(); fechaFolhas(); App.mostra('telaProjetos'); App.lista(); aviso('Você saiu da conta. Os projetos continuam neste aparelho.'); });
+$('contaSair').addEventListener('click', async () => { if (EST.p) fechaProjeto(); await Nuvem.sair(); fechaFolhas(); App.mostra('telaProjetos'); Bib.lista(); aviso('Você saiu da conta. Os projetos continuam neste aparelho.'); });
 $('abreParceiros').addEventListener('click', () => { if (EST.gravando) return; abreFolha('folhaParceiros'); App.parceiros(); });
 document.addEventListener('visibilitychange', () => { if (document.hidden) Nuvem.descarrega(); });
 window.addEventListener('hashchange', () => { App.pegaConviteDaUrl(); App.conviteGuardado(); });
@@ -260,5 +259,5 @@ window.addEventListener('hashchange', () => { App.pegaConviteDaUrl(); App.convit
 $('selo').textContent = 'Rev. ' + REV;
 Armazem.persistir();
 App.pegaConviteDaUrl();
-App.lista();
+Bib.filtra(['estudio', 'partitura', 'cifra'].includes(CONF.aba) ? CONF.aba : 'estudio');
 Nuvem.init().then(() => { App.atualizaConta(); App.conviteGuardado(); });

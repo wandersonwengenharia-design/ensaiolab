@@ -21,18 +21,32 @@
 <!-- ============ PROJETOS ============ -->
 <section class="tela" id="telaProjetos">
   <header class="topo">
-    <div class="marca"><img src="icons/icon-192.png" alt="" width="34" height="34"><div><b>EnsaioLab</b><span id="selo">Rev. 06</span></div></div>
+    <div class="marca"><img src="icons/icon-192.png" alt="" width="34" height="34"><div><b>EnsaioLab</b><span id="selo">Rev. 07</span></div></div>
     <button class="ic conta-btn" id="abreConta" aria-label="Minha conta" title="Minha conta"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><i id="contaPonto" hidden></i></button>
     <button class="ic" data-abre-afinador aria-label="Afinador" title="Afinador"><svg viewBox="0 0 24 24"><path d="M12 3v4"/><path d="M5.6 6.6l2.1 2.1"/><path d="M18.4 6.6l-2.1 2.1"/><path d="M12 21a7 7 0 0 1-7-7h14a7 7 0 0 1-7 7z"/><path d="M12 14l3-5"/></svg></button>
   </header>
   <div class="proj-corpo">
-    <div class="proj-acoes">
+    <div class="filtro" id="filtroBib" role="tablist" aria-label="Biblioteca">
+      <button class="chip" data-f="estudio" aria-pressed="true">Estúdio</button><button class="chip" data-f="partitura" aria-pressed="false">Partituras</button><button class="chip" data-f="cifra" aria-pressed="false">Cifras</button><button class="chip" data-f="lixeira" aria-pressed="false">Lixeira</button>
+    </div>
+    <div class="proj-acoes" id="acoesEstudio">
       <button class="btn principal" id="novoProj">+ Novo projeto</button>
       <button class="btn" id="exemploProj">Abrir exemplo</button>
       <button class="btn" id="importaProj">Começar com um áudio</button>
     </div>
-    <div class="filtro"><button class="chip" id="verAtivos" aria-pressed="true">Projetos</button><button class="chip" id="verLixeira" aria-pressed="false">Lixeira</button></div>
+    <div class="proj-acoes" id="acoesPartitura" hidden>
+      <button class="btn principal" id="ptAbrir">+ Abrir MusicXML</button>
+      <button class="btn" id="ptExemplo">Abrir exemplo</button>
+      <p class="dica">PDF ou foto de partitura: converta no app de partituras do claude.ai, baixe o MusicXML e abra aqui.</p>
+    </div>
+    <div class="proj-acoes" id="acoesCifra" hidden>
+      <button class="btn principal" id="cfAbrir">+ Cifra de uma música</button>
+      <button class="btn" id="cfExemplo">Abrir exemplo</button>
+      <p class="dica">Escolha um áudio ou vídeo (MP3, M4A, WAV, MP4). Os acordes são tirados aqui no aparelho. A letra você cola e sincroniza tocando; para transcrever automaticamente, use o app do claude.ai e copie o texto.</p>
+    </div>
+    <input class="busca" id="buscaBib" type="search" placeholder="Buscar projeto" aria-label="Buscar na biblioteca">
     <ul class="lista" id="listaProj"></ul>
+    <div class="bib-rodape"><button class="btn mini" id="importaBackup">Importar backup</button><span>Traz partituras, cifras e projetos do app antigo (arquivo .json).</span></div>
     <p class="rodape" id="infoArmaz"></p>
   </div>
 </section>
@@ -96,6 +110,73 @@
     <button class="bb" id="bRefazer" aria-label="Refazer" disabled><svg viewBox="0 0 24 24"><path d="M15 14l5-5-5-5"/><path d="M20 9H9a5 5 0 0 0 0 10h3"/></svg></button>
     <button class="bb" id="bMetro" aria-label="Metrônomo" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M9 3h6l4 18H5z"/><path d="M12 17l5-9"/></svg></button>
   </nav>
+</section>
+
+
+<!-- ============ PARTITURA ============ -->
+<section class="tela" id="telaPartitura" hidden>
+  <header class="topo">
+    <button class="ic" id="ptVoltar" aria-label="Voltar à biblioteca"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <div class="topo-nome"><b id="ptTitulo">Partitura</b><span id="ptInfo"></span></div>
+    <button class="ic" id="ptAoEstudio" aria-label="Abrir no Estúdio" title="Abrir no Estúdio"><svg viewBox="0 0 24 24"><path d="M6 4v16M12 4v16M18 4v16"/><rect x="4" y="13" width="4" height="3"/><rect x="10" y="7" width="4" height="3"/><rect x="16" y="11" width="4" height="3"/></svg></button>
+    <button class="ic" data-abre-afinador aria-label="Afinador"><svg viewBox="0 0 24 24"><path d="M12 3v4"/><path d="M5.6 6.6l2.1 2.1"/><path d="M18.4 6.6l-2.1 2.1"/><path d="M12 21a7 7 0 0 1-7-7h14a7 7 0 0 1-7 7z"/><path d="M12 14l3-5"/></svg></button>
+  </header>
+  <div class="pt-ajustes">
+    <label class="st-cel"><small>Andamento · <span id="ptBpm">100 bpm</span></small><input type="range" id="ptAndamento" min="30" max="220" value="100" aria-label="Andamento"></label>
+    <label class="st-cel"><small>Timbre</small><select id="ptTimbre" aria-label="Timbre"><option value="piano">Piano</option><option value="pluck">Cordas dedilhadas</option><option value="strings">Cordas</option><option value="organ">Órgão</option><option value="flute">Flauta</option></select></label>
+    <button class="chip" id="ptMetro" aria-pressed="false">Metrônomo</button>
+    <div class="zoom"><button class="ic mini" id="ptZoomM" aria-label="Diminuir partitura">−</button><button class="ic mini" id="ptZoomP" aria-label="Aumentar partitura">+</button></div>
+  </div>
+  <div class="pt-estante" id="ptEstante"><div id="ptFolha"></div></div>
+  <div class="pt-instr">
+    <div class="pt-instr-topo">
+      <div class="seg" id="ptVis" role="group" aria-label="Ver notas em"><button data-v="teclado" aria-pressed="true">Teclado</button><button data-v="violao" aria-pressed="false">Violão</button><button data-v="cavaco" aria-pressed="false">Cavaco</button><button data-v="bandolim" aria-pressed="false">Bandolim</button></div>
+      <b class="pt-notas" id="ptNotas">—</b>
+    </div>
+    <div class="pt-kb" id="ptKb"></div>
+    <div class="pt-braco" id="ptBraco" hidden></div>
+    <small class="pt-afin" id="ptAfin"></small>
+  </div>
+  <div class="pt-barra">
+    <span class="pt-t" id="ptT">0:00</span>
+    <div class="pt-seek" id="ptBarraP" role="slider" tabindex="0" aria-label="Posição na partitura" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="ptProg"></i><b id="ptPino"></b><span class="pt-dica" id="ptDica" hidden></span></div>
+    <span class="pt-t" id="ptD">0:00</span>
+  </div>
+  <small class="pt-onde" id="ptOnde"></small>
+  <nav class="barra" aria-label="Controles da partitura">
+    <button class="bb" id="ptStop" aria-label="Parar e voltar ao início"><svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12"/></svg></button>
+    <button class="bb" id="ptVolta" aria-label="Compasso anterior"><svg viewBox="0 0 24 24"><path d="M6 5v14"/><path d="M19 5l-10 7 10 7z"/></svg></button>
+    <button class="bb play" id="ptPlay" aria-label="Tocar"><svg viewBox="0 0 24 24" id="ptPlayIco"><path d="M7 4l14 8-14 8z"/></svg></button>
+    <button class="bb" id="ptAvanca" aria-label="Próximo compasso"><svg viewBox="0 0 24 24"><path d="M18 5v14"/><path d="M5 5l10 7-10 7z"/></svg></button>
+  </nav>
+</section>
+
+<!-- ============ CIFRA ============ -->
+<section class="tela" id="telaCifra" hidden>
+  <header class="topo">
+    <button class="ic" id="cfVoltar" aria-label="Voltar à biblioteca"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <div class="topo-nome"><b id="cfTitulo">Cifra</b><span id="cfMeta"></span></div>
+    <button class="ic" id="cfLetraBtn" aria-label="Letra" title="Colar e sincronizar a letra"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 11h16M4 16h10"/><path d="M17 15l3 3-3 3"/></svg></button>
+    <button class="ic" id="cfExportar" aria-label="Exportar PDF ou imagem" title="Exportar PDF ou imagem"><svg viewBox="0 0 24 24"><path d="M12 15V3"/><path d="M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg></button>
+    <button class="ic" id="cfAjBtn" aria-label="Ajustes da cifra" title="Ajustes"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></button>
+  </header>
+  <div class="cf-diag" id="cfDiag"></div>
+  <div class="seg cf-vista" id="cfVista" role="group" aria-label="Vista" hidden><button data-v="faixa" aria-pressed="true">Acordes</button><button data-v="letra" aria-pressed="false">Letra com cifra</button></div>
+  <div class="cf-meio" id="cfMeio">
+    <div class="cf-linha" id="cfLinha"><canvas id="cfCanvas"></canvas></div>
+    <div class="cf-letra" id="cfLetra" hidden></div>
+    <div class="cf-prog" id="cfProg" hidden><b id="cfProgTxt">Analisando…</b><span><i id="cfProgBar"></i></span></div>
+    <p class="cf-vazio" id="cfVazio" hidden>Volte à biblioteca e escolha uma música.</p>
+  </div>
+  <div class="pt-barra"><span class="pt-t" id="cfT">0:00</span><input type="range" id="cfSeek" min="0" max="1000" value="0" aria-label="Posição na música"><span class="pt-t" id="cfD">0:00</span></div>
+  <nav class="barra" aria-label="Controles da cifra">
+    <button class="bb" id="cfVersoes" aria-label="Versões"><svg viewBox="0 0 24 24"><path d="M12 7v5l3 2"/><path d="M3.5 12a8.5 8.5 0 1 0 2.5-6L3 9"/><path d="M3 4v5h5"/></svg></button>
+    <button class="bb" id="cfVolta" aria-label="Voltar 5 segundos"><svg viewBox="0 0 24 24"><path d="M11 5l-7 7 7 7"/><path d="M20 5l-7 7 7 7"/></svg></button>
+    <button class="bb play" id="cfPlay" aria-label="Tocar"><svg viewBox="0 0 24 24" id="cfPlayIco"><path d="M7 4l14 8-14 8z"/></svg></button>
+    <button class="bb" id="cfAvanca" aria-label="Avançar 5 segundos"><svg viewBox="0 0 24 24"><path d="M13 5l7 7-7 7"/><path d="M4 5l7 7-7 7"/></svg></button>
+    <button class="bb texto" id="cfLoop" aria-pressed="false">Loop</button>
+  </nav>
+  <audio id="cfAudio" preload="auto" playsinline></audio>
 </section>
 
 <!-- ============ AFINADOR ============ -->
@@ -201,9 +282,68 @@
   </div>
 </div>
 
+
+<div class="folha" id="folhaCfAjustes" hidden role="dialog" aria-label="Ajustes da cifra">
+  <div class="folha-topo"><b>Ajustes da cifra</b><button class="ic mini" data-fecha aria-label="Fechar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="cf-aj">
+    <label>Instrumento dos diagramas <select id="cfInst"><option value="violao">Violão</option><option value="cavaco">Cavaquinho</option><option value="bandolim">Bandolim</option><option value="teclado">Teclado</option></select></label>
+    <div class="cf-aj-l"><span>Acordes</span><div class="seg" id="cfModo"><button data-m="basico" aria-pressed="true">Básicos</button><button data-m="todos" aria-pressed="false">Todos (7, 7M, °…)</button></div></div>
+    <div class="cf-aj-l"><span>Capotraste</span><button class="ic mini" id="capoM" aria-label="Capotraste menos">−</button><output id="capoV">0</output><button class="ic mini" id="capoP" aria-label="Capotraste mais">+</button></div>
+    <div class="cf-aj-l"><span>Tom (semitons)</span><button class="ic mini" id="tomM" aria-label="Baixar tom">−</button><output id="tomV">0</output><button class="ic mini" id="tomP" aria-label="Subir tom">+</button></div>
+    <label>Velocidade <select id="cfVel"><option value="0.5">50%</option><option value="0.75">75%</option><option value="0.9">90%</option><option value="1" selected>Normal</option><option value="1.1">110%</option></select></label>
+    <div class="cf-aj-l"><button class="btn" id="cfAoEstudio">Abrir no Estúdio</button><button class="btn" id="cfTrocaAudio">Trocar áudio</button></div>
+    <p class="dica">Toque num diagrama para ver outra posição. “Corrigir” troca o acorde de um trecho; a correção fica salva e pode ser desfeita em Versões.</p>
+  </div>
+</div>
+
+<div class="folha" id="folhaCfEd" hidden role="dialog" aria-label="Corrigir acorde">
+  <div class="folha-topo"><b>Corrigir acorde · <span id="edNome">C</span></b><button class="ic mini" data-fecha aria-label="Fechar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <p class="dica" id="edInfo"></p>
+  <div class="ed-grade" id="edRaiz"></div>
+  <div class="ed-grade q" id="edQual"></div>
+  <div id="edEscBox" hidden><small>Trocar</small><div class="seg" id="edEsc"><button data-e="todo" aria-pressed="true">o bloco todo</button><button data-e="antes" aria-pressed="false">até aqui</button><button data-e="depois" aria-pressed="false">daqui em diante</button></div></div>
+  <label class="ed-ig" id="edIgLbl" hidden><input type="checkbox" id="edIg"> <span id="edIgTxt"></span></label>
+  <div class="folha-acoes"><button class="btn" id="edOuvir">Ouvir</button><button class="btn" id="edRest" hidden>Voltar ao automático</button><button class="btn" id="edCanc">Cancelar</button><button class="btn principal" id="edSalvar">Salvar</button></div>
+</div>
+
+<div class="folha" id="folhaCfLetra" hidden role="dialog" aria-label="Letra">
+  <div class="folha-topo"><b>Letra da música</b><button class="ic mini" data-fecha aria-label="Fechar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <p class="dica">Cole a letra, uma linha por verso. Linhas como [Refrão] viram títulos de seção. Depois sincronize: toque “Marcar” no começo de cada linha enquanto a música toca.</p>
+  <textarea id="leTexto" rows="10" aria-label="Letra"></textarea>
+  <p class="dica" id="leMsg"></p>
+  <div class="folha-acoes"><button class="btn" id="leSoSalvar" hidden>Só salvar o texto</button><button class="btn principal" id="leSync">Salvar e sincronizar</button></div>
+</div>
+
+<div class="folha" id="folhaCfSync" hidden role="dialog" aria-label="Sincronizar letra">
+  <div class="folha-topo"><b>Sincronizar · <span id="syConta"></span></b><button class="ic mini" data-fecha aria-label="Fechar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <p class="sy-atual" id="syAtual"></p>
+  <p class="dica" id="syProx"></p>
+  <button class="btn principal sy-marca" id="syMarca">Marcar início desta linha</button>
+  <div class="folha-acoes"><button class="btn" id="syPlay">▶ Tocar do início</button><button class="btn" id="syPausa">Marcar trecho instrumental</button><button class="btn" id="syDesf">Desfazer</button><button class="btn" id="syRecomeca">Recomeçar</button><button class="btn principal" id="syFim">Concluir</button></div>
+</div>
+
+<div class="folha" id="folhaCfExport" hidden role="dialog" aria-label="Exportar cifra">
+  <div class="folha-topo"><b>Exportar cifra</b><button class="ic mini" data-fecha aria-label="Fechar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <p class="dica"><span id="expInfo"></span> · diagramas de <span id="expInst"></span></p>
+  <label class="ed-ig"><input type="checkbox" id="expDiag" checked> Incluir os diagramas dos acordes</label>
+  <label class="ed-ig" id="expLetraLbl"><input type="checkbox" id="expLetra" checked> Letra com cifra (em vez da sequência por compassos)</label>
+  <div class="exp-prev"><img id="expPrev" alt="Prévia da primeira página"><small id="expPags"></small></div>
+  <p class="dica" id="expMsg"></p>
+  <div class="folha-acoes"><button class="btn" id="expPng">Imagem (PNG)</button><button class="btn principal" id="expPdf">PDF</button></div>
+</div>
+
+<div class="folha" id="folhaVersoes" hidden role="dialog" aria-label="Versões">
+  <div class="folha-topo"><b>Versões anteriores</b><button class="ic mini" data-fecha aria-label="Fechar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div id="versoesCorpo"></div>
+</div>
+
 <p class="msg" id="msg" hidden role="status"></p>
 <div class="atualiza" id="atualiza" hidden><span>Nova revisão disponível.</span><button class="btn mini principal" id="atualizaBtn">Atualizar</button></div>
 <input type="file" id="arquivo" accept="audio/*,video/*,.mp3,.m4a,.wav,.aac,.ogg,.flac,.mp4,.mov" hidden>
+<input type="file" id="arqPartitura" accept=".musicxml,.xml,.mxl,application/vnd.recordare.musicxml+xml,application/vnd.recordare.musicxml,text/xml,application/xml" hidden>
+<input type="file" id="arqCifra" accept="audio/*,video/*,.mp3,.m4a,.wav,.aac,.ogg,.flac,.mp4,.mov" hidden>
+<input type="file" id="cfArqAudio" accept="audio/*,video/*,.mp3,.m4a,.wav,.aac,.ogg,.flac,.mp4,.mov" hidden>
+<input type="file" id="arqBackup" accept=".json,application/json" hidden>
 
 <script src="vendor/Tone.js"></script>
 <script src="js/base.js"></script>
@@ -214,6 +354,9 @@
 <script src="vendor/supabase.js"></script>
 <script src="js/nuvem.js"></script>
 <script src="js/afinador.js"></script>
+<script src="js/partitura.js"></script>
+<script src="js/cifra.js"></script>
+<script src="js/biblioteca.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>
