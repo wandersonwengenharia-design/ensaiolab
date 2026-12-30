@@ -735,3 +735,28 @@ input[type=range]:disabled{opacity:.45}
 .dg svg{max-width:112px}
 .dg{min-height:0}
 .af-escala{left:14px;right:14px}
+
+/* ===================== Rev. 09 · painel de canais (deslizar na área dos canais) ===================== */
+.corpo{transition:grid-template-columns .22s ease}
+.cab-lista-wrap{touch-action:pan-y}
+.cabs{touch-action:pan-y}
+.cab{flex-direction:row;align-items:stretch;gap:8px}
+.cab-base{flex:none;width:calc(var(--cab-base,106px) - 16px);display:flex;flex-direction:column;justify-content:space-between;min-width:0}
+.cab-extra{display:none;flex:1;min-width:0;flex-direction:column;justify-content:center;gap:2px;padding-left:8px;border-left:1px solid var(--linha)}
+.cab-extra label{display:grid;grid-template-columns:28px minmax(0,1fr) 38px;align-items:center;gap:4px;font:600 10px var(--ui);color:var(--apagado)}
+.cab-extra input[type=range]{height:20px;width:100%}
+.cab-extra input[type=range]::-webkit-slider-thumb{width:16px;height:16px;margin-top:-5px;border-width:2px}
+.cab-extra output{font:600 10px var(--ui);color:var(--acento-forte);text-align:right;font-variant-numeric:tabular-nums}
+.cab-extra .cx-fx{align-self:flex-start;border:1px solid var(--borda);background:var(--painel);border-radius:999px;padding:2px 10px;font:600 10px var(--ui);color:var(--suave);cursor:pointer}
+.corpo.cabs-abertas{--cab:min(84vw,330px)}
+.corpo.cabs-abertas .cab-extra{display:flex}
+.cabs{position:relative}
+.cabs-tg{position:absolute;right:-1px;bottom:14px;width:26px;height:56px;border:1px solid var(--borda);border-right:0;border-radius:14px 0 0 14px;background:var(--painel);box-shadow:var(--sombra);color:var(--acento-forte);display:grid;place-items:center;padding:0;cursor:pointer;z-index:3}
+.cabs-tg svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
+.cabs-abertas .cabs-tg svg{transform:rotate(180deg)}
+@media(min-width:760px){.cab-base{width:calc(150px - 16px)}.corpo.cabs-abertas{--cab:380px}}
+.cabs,.cabs *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.cab-extra{gap:0;justify-content:space-between}
+.cab-extra label{height:18px}
+.cab-extra input[type=range]{height:18px}
+.cab-extra .cx-fx{height:18px;line-height:14px;padding:1px 10px}

@@ -314,7 +314,18 @@ function desenha() {
   EST.p.faixas.forEach(f => {
     const cab = document.createElement('div'); cab.className = 'cab' + (EST.sel === f.id ? ' sel' : '') + (alvo === f ? ' alvo-rec' : ''); cab.style.setProperty('--cor', f.cor); cab.dataset.faixa = f.id;
     const tipo = f.tipo === 'audio' ? (f.voz ? 'voz' : 'áudio') : f.tipo === 'bateria' ? 'bateria' : (INSTR[f.inst] || 'instrumento').toLowerCase();
-    cab.innerHTML = `<div><div class="nome"></div><div class="tipo">${tipo}</div></div><div class="ms"><button class="m" aria-label="Mudo" aria-pressed="${f.mute}">M</button><button class="s" aria-label="Solo" aria-pressed="${f.solo}">S</button><button class="o" aria-label="Opções da faixa">⋯</button></div>`;
+    cab.innerHTML = `<div class="cab-base"><div><div class="nome"></div><div class="tipo">${tipo}</div></div><div class="ms"><button class="m" aria-label="Mudo" aria-pressed="${f.mute}">M</button><button class="s" aria-label="Solo" aria-pressed="${f.solo}">S</button><button class="o" aria-label="Opções da faixa">⋯</button></div></div>`
+      + `<div class="cab-extra"><label><span>Vol</span><input type="range" class="cx-vol" min="0" max="1.2" step="0.01" aria-label="Volume de ${f.nome.replace(/"/g, '')}"><output class="cx-vol-o"></output></label><label><span>Pan</span><input type="range" class="cx-pan" min="-1" max="1" step="0.05" aria-label="Panorâmico"><output class="cx-pan-o"></output></label><button class="cx-fx" type="button">Efeitos e ajustes</button></div>`;
+    {
+      const vol = cab.querySelector('.cx-vol'), vo = cab.querySelector('.cx-vol-o'), pan = cab.querySelector('.cx-pan'), po = cab.querySelector('.cx-pan-o');
+      const fv = v => Math.round(v * 100) + '%', fp = v => Math.abs(v) < 0.025 ? 'C' : (v < 0 ? 'E' : 'D') + Math.round(Math.abs(v) * 100);
+      vol.value = f.vol; vo.textContent = fv(f.vol); pan.value = f.pan; po.textContent = fp(f.pan);
+      vol.oninput = () => { f.vol = +vol.value; vo.textContent = fv(f.vol); aplicaMixer(); mudou(); };
+      pan.oninput = () => { f.pan = Math.abs(+pan.value) < 0.025 ? 0 : +pan.value; po.textContent = fp(f.pan); aplicaMixer(); mudou(); };
+      pan.ondblclick = () => { f.pan = 0; pan.value = 0; po.textContent = fp(0); aplicaMixer(); mudou(); };
+      cab.querySelector('.cab-extra').addEventListener('click', e => e.stopPropagation());
+      cab.querySelector('.cx-fx').onclick = e => { e.stopPropagation(); abreFolhaFaixa(f); };
+    }
     cab.querySelector('.nome').textContent = f.nome;
     cab.querySelector('.nome').onclick = e => { e.stopPropagation(); if (EST.gravando) return; EST.sel = f.id; renomeiaFaixa(f, e.currentTarget); };
     cab.querySelector('.m').onclick = e => { e.stopPropagation(); f.mute = !f.mute; e.currentTarget.setAttribute('aria-pressed', f.mute); aplicaMixer(); mudou(); };
@@ -332,6 +343,27 @@ function desenha() {
   cursor(); desenhaEditor();
 }
 $('linha').addEventListener('scroll', () => { $('cabLista').style.transform = `translateY(${-$('linha').scrollTop}px)`; }, { passive: true });
+// Rev. 09: painel de canais — deslizar para a direita na área dos canais abre volume, pan e efeitos; para a esquerda fecha
+function canais(abrir) {
+  const c = $('corpo'), antes = c.classList.contains('cabs-abertas');
+  abrir = abrir === undefined ? !antes : !!abrir;
+  if (abrir === antes) return;
+  c.classList.toggle('cabs-abertas', abrir);
+  $('cabsToggle').setAttribute('aria-expanded', abrir); $('cabsToggle').setAttribute('aria-label', abrir ? 'Fechar ajustes dos canais' : 'Abrir ajustes dos canais');
+}
+{
+  const A = document.querySelector('.cabs'); let x0 = null, y0 = 0, decidido = false;
+  A.addEventListener('pointerdown', e => { if (e.target.closest('input,textarea,.nome-ed')) { x0 = null; return; } x0 = e.clientX; y0 = e.clientY; decidido = false; });
+  A.addEventListener('pointermove', e => {
+    if (x0 === null || decidido) return;
+    const dx = e.clientX - x0, dy = e.clientY - y0;
+    if (Math.abs(dx) > 36 && Math.abs(dx) > Math.abs(dy) * 1.4) { decidido = true; canais(dx > 0); A.dataset.arrastou = '1'; setTimeout(() => { delete A.dataset.arrastou; }, 350); }
+  });
+  ['pointerup', 'pointercancel'].forEach(ev => A.addEventListener(ev, () => { x0 = null; }));
+  // um deslize não conta como toque (não seleciona faixa nem abre opções)
+  A.addEventListener('click', e => { if (A.dataset.arrastou) { e.stopPropagation(); e.preventDefault(); } }, true);
+  $('cabsToggle').addEventListener('click', e => { e.stopPropagation(); canais(); });
+}
 function redesenhaPista(f) { const pista = document.querySelector(`.pista[data-faixa="${f.id}"]`); if (!pista) return; pista.innerHTML = ''; if (f.tipo === 'audio') f.regioes.forEach(r => pista.append(desenhaRegiao(f, r))); else pista.append(desenhaBloco(f)); }
 function seleciona(id) { EST.sel = id; desenha(); }
 

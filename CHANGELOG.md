@@ -5,6 +5,14 @@ Plataforma de ensaio e produção musical que complementa o leitor de partituras
 - **App instalável (a partir da Rev. 03):** este repositório, publicado pelo GitHub Pages.
 - **Versão claude.ai (Rev. 00–02):** https://claude.ai/artifact/8zLA4szb64oNe8fxUWGLHR. Continua no ar e não foi alterada.
 
+## Rev. 09 — 30/12/2026 — Painel dos canais
+### Novo
+- **Deslize para a direita na área dos canais** (à esquerda da linha do tempo) para abrir os ajustes de cada canal: volume, panorâmico (toque duas vezes para centralizar) e o botão *Efeitos e ajustes*. Deslize para a esquerda (sobre o nome do canal ou fora dos controles) para fechar.
+- Também abre e fecha pela alça com a seta na borda da coluna dos canais.
+- Um deslize não seleciona faixa nem abre as opções por engano.
+### Mantido
+- M, S, ⋯, renomear e o Mixer continuam iguais. Nenhum dado muda.
+
 ## Rev. 08 — 30/12/2026 — Visual claro e arredondado
 ### Mudou
 - **Visual novo em todo o app**: fundo claro, cartões brancos com cantos arredondados e sombra suave, e destaque em degradê verde-azulado. A tela inicial ganhou uma faixa colorida no topo.
