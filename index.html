@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#232826">
+<meta name="theme-color" content="#f2f6f4">
 <meta name="description" content="EnsaioLab: estúdio de ensaio e gravação no celular.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="EnsaioLab">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
@@ -21,7 +21,7 @@
 <!-- ============ PROJETOS ============ -->
 <section class="tela" id="telaProjetos">
   <header class="topo">
-    <div class="marca"><img src="icons/icon-192.png" alt="" width="34" height="34"><div><b>EnsaioLab</b><span id="selo">Rev. 07</span></div></div>
+    <div class="marca"><img src="icons/icon-192.png" alt="" width="34" height="34"><div><b>EnsaioLab</b><span id="selo">Rev. 08</span></div></div>
     <button class="ic conta-btn" id="abreConta" aria-label="Minha conta" title="Minha conta"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><i id="contaPonto" hidden></i></button>
     <button class="ic" data-abre-afinador aria-label="Afinador" title="Afinador"><svg viewBox="0 0 24 24"><path d="M12 3v4"/><path d="M5.6 6.6l2.1 2.1"/><path d="M18.4 6.6l-2.1 2.1"/><path d="M12 21a7 7 0 0 1-7-7h14a7 7 0 0 1-7 7z"/><path d="M12 14l3-5"/></svg></button>
   </header>
@@ -343,7 +343,7 @@
 <input type="file" id="arqPartitura" accept=".musicxml,.xml,.mxl,application/vnd.recordare.musicxml+xml,application/vnd.recordare.musicxml,text/xml,application/xml" hidden>
 <input type="file" id="arqCifra" accept="audio/*,video/*,.mp3,.m4a,.wav,.aac,.ogg,.flac,.mp4,.mov" hidden>
 <input type="file" id="cfArqAudio" accept="audio/*,video/*,.mp3,.m4a,.wav,.aac,.ogg,.flac,.mp4,.mov" hidden>
-<input type="file" id="arqBackup" accept=".json,application/json" hidden>
+<input type="file" id="arqBackup" hidden>
 
 <script src="vendor/Tone.js"></script>
 <script src="js/base.js"></script>

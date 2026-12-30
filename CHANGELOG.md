@@ -5,6 +5,21 @@ Plataforma de ensaio e produção musical que complementa o leitor de partituras
 - **App instalável (a partir da Rev. 03):** este repositório, publicado pelo GitHub Pages.
 - **Versão claude.ai (Rev. 00–02):** https://claude.ai/artifact/8zLA4szb64oNe8fxUWGLHR. Continua no ar e não foi alterada.
 
+## Rev. 08 — 30/12/2026 — Visual claro e arredondado
+### Mudou
+- **Visual novo em todo o app**: fundo claro, cartões brancos com cantos arredondados e sombra suave, e destaque em degradê verde-azulado. A tela inicial ganhou uma faixa colorida no topo.
+- Na biblioteca, cada item tem um ícone colorido: verde para Estúdio, azul para Partituras e laranja para Cifras.
+- Botões de tocar redondos em degradê e botão de gravar branco com o círculo vermelho.
+- As abas, os seletores e os controles deslizantes ficaram em formato de pílula.
+- Linha do tempo do estúdio, piano roll, mixer, afinador, partitura (teclado e braço em tom de madeira) e cifra (diagramas, linha do tempo, letra com cifra) foram redesenhados nas cores claras.
+- Na cifra, o botão *Corrigir* fica embaixo do diagrama e não cobre mais o nome do acorde.
+- Na vista *Letra com cifra*, a letra não passa mais por cima da barra de posição.
+- *Importar backup* aceita o arquivo mesmo quando o iPhone não o reconhece como .json.
+- Cores das faixas novas mais fortes, para ler bem no fundo claro. As faixas que já existem mantêm a cor salva.
+### Mantido
+- Nenhuma função, formato ou dado mudou. Projetos, partituras, cifras, gravações, contas e parceiros continuam iguais.
+- No app instalado na tela de início, a cor da barra de status do iPhone só se ajusta ao fundo claro depois de remover o app e adicioná-lo de novo. Os dados não são afetados.
+
 ## Rev. 07 — 30/12/2026 — Partituras e cifras dentro do EnsaioLab
 ### Novo
 - **Biblioteca na tela inicial**, com as abas *Estúdio*, *Partituras*, *Cifras* e *Lixeira*, e um campo de busca. Partituras e cifras podem ser renomeadas, ir para a lixeira, ser restauradas ou apagadas de vez.

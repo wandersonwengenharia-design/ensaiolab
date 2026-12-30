@@ -172,7 +172,7 @@ function voicings(r, q, inst) {
   cacheV.set(chave, sel); return sel;
 }
 const grafia = r => { const n = nomeAc(r, ''); return n.includes('#') ? N_SUS : n.includes('b') ? N_BEM : (bemol ? N_BEM : N_SUS); };
-function svgBraco(v, inst, raiz, cor = '#7fd0bd', tinta = '#10201b') {
+function svgBraco(v, inst, raiz, cor = '#12a58b', tinta = '#ffffff') {
   const NM = grafia(raiz), tun = AFIN[inst], nS = tun.length, fr = v.f.filter(f => f > 0), minF = fr.length ? Math.min(...fr) : 1, maxF = fr.length ? Math.max(...fr) : 1;
   const ini = maxF <= 4 ? 1 : minF, nFr = 4, W = 150, x0 = 26, x1 = 128, y0 = 30, dy = 26, dx = (x1 - x0) / (nS - 1), H = y0 + nFr * dy + 26;
   let g = '';
@@ -190,13 +190,13 @@ function svgBraco(v, inst, raiz, cor = '#7fd0bd', tinta = '#10201b') {
   });
   return `<svg viewBox="0 0 ${W} ${H}">${g}</svg>`;
 }
-function svgTeclas(r, q, cor = '#7fd0bd') {
+function svgTeclas(r, q, cor = '#12a58b') {
   const NM = grafia(r), notas = QUAL[q].map(d => 48 + md12(r) + d), W = 150, H = 96, brancas = [];
   for (let m = 48; m < 72; m++) if (![1, 3, 6, 8, 10].includes(m % 12)) brancas.push(m);
   const w = W / brancas.length; let g = '', pretas = '';
   brancas.forEach((m, i) => {
-    const on = notas.includes(m); g += `<rect x="${i * w}" y="8" width="${w - 1}" height="66" rx="1" fill="${on ? cor : '#d5dcd8'}" stroke="#4a524e"/>`; if (on) g += `<text x="${i * w + w / 2}" y="90" text-anchor="middle" font-size="10" fill="currentColor">${NM[m % 12]}</text>`;
-    if ([0, 2, 5, 7, 9].includes(m % 12) && m + 1 < 72) { const on2 = notas.includes(m + 1); pretas += `<rect x="${(i + 1) * w - w * 0.3}" y="8" width="${w * 0.6}" height="40" rx="1" fill="${on2 ? cor : '#1a1e1c'}"/>`; if (on2) pretas += `<text x="${(i + 1) * w}" y="90" text-anchor="middle" font-size="10" fill="currentColor">${NM[(m + 1) % 12]}</text>`; }
+    const on = notas.includes(m); g += `<rect x="${i * w}" y="8" width="${w - 1}" height="66" rx="1" fill="${on ? cor : '#ffffff'}" stroke="#a9bab4"/>`; if (on) g += `<text x="${i * w + w / 2}" y="90" text-anchor="middle" font-size="10" fill="currentColor">${NM[m % 12]}</text>`;
+    if ([0, 2, 5, 7, 9].includes(m % 12) && m + 1 < 72) { const on2 = notas.includes(m + 1); pretas += `<rect x="${(i + 1) * w - w * 0.3}" y="8" width="${w * 0.6}" height="40" rx="1" fill="${on2 ? cor : '#2d3f3a'}"/>`; if (on2) pretas += `<text x="${(i + 1) * w}" y="90" text-anchor="middle" font-size="10" fill="currentColor">${NM[(m + 1) % 12]}</text>`; }
   });
   return `<svg viewBox="0 0 ${W} ${H}">${g}${pretas}</svg>`;
 }
@@ -268,12 +268,12 @@ function linha() {
   if (!W || !H) return;
   if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round(H * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); }
   const g = cv.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0);
-  g.fillStyle = '#1e2220'; g.fillRect(0, 0, W, H);
+  g.fillStyle = '#fbfdfc'; g.fillRect(0, 0, W, H);
   if (!CF.an) return;
   const pps = W < 600 ? 58 : 84, t = tempo(), X = s => W / 2 + (s - t) * pps, tA = t - W / 2 / pps, tB = t + W / 2 / pps;
-  g.font = '11px "JetBrains Mono",monospace'; g.fillStyle = '#7d8782'; g.strokeStyle = '#4a524e'; g.lineWidth = 1;
+  g.font = '11px Jost,sans-serif'; g.fillStyle = '#7a8f89'; g.strokeStyle = '#c3d1cc'; g.lineWidth = 1;
   for (let s = Math.max(0, Math.floor(tA)); s <= tB; s++) { const x = X(s); g.beginPath(); g.moveTo(x, 0); g.lineTo(x, s % 5 ? 6 : 12); g.stroke(); if (s % (pps < 70 ? 2 : 1) === 0) g.fillText(mmss(s), x + 4, 13); }
-  g.strokeStyle = 'rgba(255,255,255,.05)';
+  g.strokeStyle = 'rgba(23,48,42,.06)';
   for (const b of CF.an.b) if (b >= tA && b <= tB) { const x = X(b); g.beginPath(); g.moveTo(x, 20); g.lineTo(x, H); g.stroke(); }
   const yC = 24, hC = Math.min(72, H * 0.42);
   let atual = CF.segs.length ? segEm(t) : -1;
@@ -281,21 +281,21 @@ function linha() {
   CF.segs.forEach((s, i) => {
     if (s.t1 < tA || s.t0 > tB) return;
     const x0 = X(s.t0) + 2, x1 = X(s.t1) - 2; if (x1 - x0 < 4) return;
-    g.fillStyle = i === atual ? '#7fd0bd' : '#3a413d'; g.fillRect(x0, yC, x1 - x0, hC);
+    g.fillStyle = i === atual ? '#12a58b' : '#e6efec'; g.beginPath(); (g.roundRect ? g.roundRect(x0, yC, x1 - x0, hC, 10) : g.rect(x0, yC, x1 - x0, hC)); g.fill();
     g.save(); g.beginPath(); g.rect(x0, yC, x1 - x0, hC); g.clip();
     const lx = Math.max(x0 + 8, Math.min(8, x1 - 60));
-    g.fillStyle = i === atual ? '#10201b' : '#e2e7e4'; g.font = `600 ${hC > 60 ? 22 : 18}px Jost,sans-serif`;
+    g.fillStyle = i === atual ? '#ffffff' : '#17302a'; g.font = `600 ${hC > 60 ? 22 : 18}px Jost,sans-serif`;
     g.fillText(nomeExport(s), lx, yC + hC * 0.48);
-    g.font = '12px "JetBrains Mono",monospace'; g.fillStyle = i === atual ? '#10201b' : '#a2aca7'; g.fillText(grau(s.r, s.q, CF.an.key) + (s.fix ? ' ✎' : ''), lx, yC + hC * 0.82);
+    g.font = '12px Jost,sans-serif'; g.fillStyle = i === atual ? '#e3fbf5' : '#5b706a'; g.fillText(grau(s.r, s.q, CF.an.key) + (s.fix ? ' ✎' : ''), lx, yC + hC * 0.82);
     g.restore();
   });
   const yW = yC + hC + 8, hW = H - yW - 6, mid = yW + hW / 2, pk = CF.an.pk || [];
   for (let i = Math.max(0, Math.floor(tA * 20)); i < Math.min(pk.length, tB * 20); i++) {
     const x = X(i / 20), a = pk[i] / 100 * hW / 2;
-    g.fillStyle = i / 20 < t ? '#7fd0bd' : '#4a524e'; g.fillRect(x, mid - a, Math.max(1.5, pps / 20 - 1.5), a * 2 || 1);
+    g.fillStyle = i / 20 < t ? '#12a58b' : '#c8d6d1'; g.fillRect(x, mid - a, Math.max(1.5, pps / 20 - 1.5), a * 2 || 1);
   }
-  if (CF.loop) { g.fillStyle = 'rgba(224,192,90,.16)'; const a = X(CF.loopA), b = CF.loop === 2 ? X(CF.loopB) : X(t); g.fillRect(Math.min(a, b), 20, Math.abs(b - a), H - 20); }
-  g.fillStyle = '#f0f4f2'; g.fillRect(W / 2 - 1, 18, 2, H - 18);
+  if (CF.loop) { g.fillStyle = 'rgba(227,169,28,.16)'; const a = X(CF.loopA), b = CF.loop === 2 ? X(CF.loopB) : X(t); g.fillRect(Math.min(a, b), 20, Math.abs(b - a), H - 20); }
+  g.fillStyle = '#ef5b4c'; g.fillRect(W / 2 - 1, 18, 2, H - 18);
 }
 function quadro() {
   letraSegue();

@@ -1,6 +1,6 @@
 // EnsaioLab · utilidades comuns
 'use strict';
-const REV = '07';
+const REV = '08';
 const $ = id => document.getElementById(id);
 
 // ---------- mensagens ----------

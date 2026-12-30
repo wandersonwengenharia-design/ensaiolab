@@ -124,7 +124,7 @@ const Grav = {
     const cv = $('pgOnda'), W = cv.clientWidth, H = 110, dpr = Math.min(2, devicePixelRatio || 1);
     if (cv.width !== Math.round(W * dpr)) { cv.width = Math.round(W * dpr); cv.height = H * dpr; }
     const g = cv.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
-    g.fillStyle = '#3a2a27'; g.fillRect(0, H / 2, W, 1);
+    g.fillStyle = '#f3c9c3'; g.fillRect(0, H / 2, W, 1);
     if (!this.ativo) return;
     const el = Math.max(0, Tone.context.currentTime - this.inicio - this.lat);
     $('pgTempo').textContent = mmss(el, true);

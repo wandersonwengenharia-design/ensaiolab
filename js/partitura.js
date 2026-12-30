@@ -130,24 +130,24 @@ const PT = {
     const W = el.clientWidth || 360, esp = nC === 6 ? 17 : 21, topo = 14, H = topo + esp * (nC - 1) + 30;
     el.style.height = H + 'px';
     const x0 = 68, x1 = W - 10, larg = (x1 - x0) / nf, fx = f => f === 0 ? x0 - 13 : x0 + (f - 0.5) * larg, cy = ci => topo + ci * esp;
-    let g = `<rect x="${x0}" y="${topo - 7}" width="${x1 - x0}" height="${esp * (nC - 1) + 14}" fill="#2a302d"/>`;
+    let g = `<rect x="${x0}" y="${topo - 7}" width="${x1 - x0}" height="${esp * (nC - 1) + 14}" fill="#f3e7d3"/>`;
     [3, 5, 7, 9, 12, 15].filter(f => f <= nf).forEach(f => {
       const ym = topo + esp * (nC - 1) / 2, x = fx(f);
-      g += f === 12 ? `<circle cx="${x}" cy="${ym - esp}" r="4" fill="#4a524e"/><circle cx="${x}" cy="${ym + esp}" r="4" fill="#4a524e"/>` : `<circle cx="${x}" cy="${ym}" r="4" fill="#4a524e"/>`;
+      g += f === 12 ? `<circle cx="${x}" cy="${ym - esp}" r="4" fill="#c9b79a"/><circle cx="${x}" cy="${ym + esp}" r="4" fill="#c9b79a"/>` : `<circle cx="${x}" cy="${ym}" r="4" fill="#c9b79a"/>`;
     });
-    for (let f = 1; f <= nf; f++) { const x = x0 + f * larg; g += `<line x1="${x}" x2="${x}" y1="${topo - 7}" y2="${cy(nC - 1) + 7}" stroke="#7d8782" stroke-width="1.5"/>`; }
-    g += `<rect x="${x0 - 4}" y="${topo - 7}" width="5" height="${esp * (nC - 1) + 14}" fill="#d5dcd8"/>`;
+    for (let f = 1; f <= nf; f++) { const x = x0 + f * larg; g += `<line x1="${x}" x2="${x}" y1="${topo - 7}" y2="${cy(nC - 1) + 7}" stroke="#b9a78a" stroke-width="1.5"/>`; }
+    g += `<rect x="${x0 - 4}" y="${topo - 7}" width="5" height="${esp * (nC - 1) + 14}" fill="#5b4a36"/>`;
     ins.cordas.forEach((c, ci) => {
-      g += `<line x1="${x0}" x2="${x1}" y1="${cy(ci)}" y2="${cy(ci)}" stroke="#a2aca7" stroke-width="${(0.8 + ci * (nC === 6 ? 0.35 : 0.4)).toFixed(2)}"/>`;
-      g += `<text x="6" y="${cy(ci) + 4}" font-size="12" font-family="JetBrains Mono,monospace" fill="#a2aca7">${ci + 1}ª ${NOMES_NOTA[c % 12]}</text>`;
+      g += `<line x1="${x0}" x2="${x1}" y1="${cy(ci)}" y2="${cy(ci)}" stroke="#8a7a62" stroke-width="${(0.8 + ci * (nC === 6 ? 0.35 : 0.4)).toFixed(2)}"/>`;
+      g += `<text x="6" y="${cy(ci) + 4}" font-size="12" font-family="Jost,sans-serif" fill="#4f6660">${ci + 1}ª ${NOMES_NOTA[c % 12]}</text>`;
     });
-    for (let f = 1; f <= nf; f++) if ([1, 3, 5, 7, 9, 12, 15].includes(f)) g += `<text x="${fx(f)}" y="${H - 6}" text-anchor="middle" font-size="11" font-family="JetBrains Mono,monospace" fill="#7d8782">${f}</text>`;
+    for (let f = 1; f <= nf; f++) if ([1, 3, 5, 7, 9, 12, 15].includes(f)) g += `<text x="${fx(f)}" y="${H - 6}" text-anchor="middle" font-size="11" font-family="Jost,sans-serif" fill="#7a8f89">${f}</text>`;
     let fora = false;
     this.posicoes(midis, ins, nf).forEach(o => {
       const x = fx(o.f), y = cy(o.ci), nome = NOMES_NOTA[o.midi % 12];
       if (o.oit) fora = true;
-      g += o.f === 0 ? `<circle cx="${x}" cy="${y}" r="8" fill="#1e2220" stroke="#7fd0bd" stroke-width="3"/>`
-        : `<circle cx="${x}" cy="${y}" r="${Math.min(10, esp / 2 + 1)}" fill="#7fd0bd"/><text x="${x}" y="${y + 4}" text-anchor="middle" font-size="${nome.length > 3 ? 8 : 10}" font-weight="700" font-family="Jost,sans-serif" fill="#10201b">${nome}</text>`;
+      g += o.f === 0 ? `<circle cx="${x}" cy="${y}" r="8" fill="#ffffff" stroke="#12a58b" stroke-width="3"/>`
+        : `<circle cx="${x}" cy="${y}" r="${Math.min(10, esp / 2 + 1)}" fill="#12a58b"/><text x="${x}" y="${y + 4}" text-anchor="middle" font-size="${nome.length > 3 ? 8 : 10}" font-weight="700" font-family="Jost,sans-serif" fill="#ffffff">${nome}</text>`;
     });
     el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Braço do ${ins.nome} com as notas atuais">${g}</svg>`;
     $('ptAfin').textContent = ins.txt + (fora ? ' · nota fora da extensão, mostrada em outra oitava' : '') + (midis.length > nC ? ` · só as ${nC} notas mais agudas` : '');

@@ -4,7 +4,7 @@
 // Formato compatível com os projetos de estúdio da Rev. 02 (versão claude.ai).
 'use strict';
 const EST = { p: null, id: null, criado: 0, sel: null, selReg: null, buf: {}, picos: {}, g: null, play: false, pos: 0, zoom: 22, loop: false, loopA: 0, loopB: 0, raf: 0, salvarT: 0, durNota: 1, alvoImport: null, gravando: false };
-const CORES = ['#7fd0bd', '#e0a46a', '#e0c05a', '#8fb8e0', '#b9a0e0', '#a6cf7a', '#e08aa8', '#6fb4c8'];
+const CORES = ['#12a58b', '#f08a3c', '#e3a91c', '#3d8fe0', '#8b6be0', '#5aac38', '#e05a8c', '#1f9fc0'];
 const INSTR = { piano: 'Piano', baixo: 'Baixo', cordas: 'Cordas', synth: 'Synth' };
 const BAT = [['bumbo', 'Bumbo'], ['surdo', 'Surdo'], ['caixa', 'Caixa'], ['chimbal', 'Chimbal'], ['pandeiro', 'Pandeiro'], ['tamborim', 'Tamborim']];
 const RITMOS = {
@@ -502,12 +502,12 @@ function pianoRoll(f, C) {
   tec.className = 'teclas'; tec.width = 44 * dpr; tec.height = linhas * lh * dpr; tec.style.width = '44px'; tec.style.height = linhas * lh + 'px';
   const Wc = Math.min(16000, cols * cw); cv.width = Wc; cv.height = linhas * lh; cv.style.width = Wc + 'px'; cv.style.height = linhas * lh + 'px';
   const gt = tec.getContext('2d'); gt.scale(dpr, dpr);
-  for (let i = 0; i < linhas; i++) { const p = ALTO - i, preta = [1, 3, 6, 8, 10].includes(p % 12); gt.fillStyle = preta ? '#1a1e1c' : '#d5dcd8'; gt.fillRect(0, i * lh, 44, lh - 1); if (p % 12 === 0) { gt.fillStyle = '#3a413d'; gt.font = '10px "JetBrains Mono", monospace'; gt.fillText('C' + (p / 12 - 1), 4, i * lh + 13); } }
+  for (let i = 0; i < linhas; i++) { const p = ALTO - i, preta = [1, 3, 6, 8, 10].includes(p % 12); gt.fillStyle = preta ? '#2d3f3a' : '#ffffff'; gt.fillRect(0, i * lh, 44, lh - 1); if (p % 12 === 0) { gt.fillStyle = '#5b706a'; gt.font = '10px "JetBrains Mono", monospace'; gt.fillText('C' + (p / 12 - 1), 4, i * lh + 13); } }
   const desenhaPR = () => {
-    const g = cv.getContext('2d'); g.fillStyle = '#1e2220'; g.fillRect(0, 0, cv.width, cv.height);
-    for (let i = 0; i < linhas; i++) { const p = ALTO - i; if ([1, 3, 6, 8, 10].includes(p % 12)) { g.fillStyle = '#1a1e1c'; g.fillRect(0, i * lh, cv.width, lh); } g.fillStyle = '#262c29'; g.fillRect(0, i * lh + lh - 1, cv.width, 1); }
+    const g = cv.getContext('2d'); g.fillStyle = '#fbfdfc'; g.fillRect(0, 0, cv.width, cv.height);
+    for (let i = 0; i < linhas; i++) { const p = ALTO - i; if ([1, 3, 6, 8, 10].includes(p % 12)) { g.fillStyle = '#eef4f2'; g.fillRect(0, i * lh, cv.width, lh); } g.fillStyle = '#e3ebe8'; g.fillRect(0, i * lh + lh - 1, cv.width, 1); }
     const bq = barQ(), un = 4 / EST.p.comp[1];
-    for (let c = 0; c <= cols; c++) { const q = c / 4; g.fillStyle = Math.abs(q / bq - Math.round(q / bq)) < 1e-6 ? '#4a524e' : Math.abs(q / un - Math.round(q / un)) < 1e-6 ? '#323936' : '#232826'; g.fillRect(c * cw, 0, 1, cv.height); }
+    for (let c = 0; c <= cols; c++) { const q = c / 4; g.fillStyle = Math.abs(q / bq - Math.round(q / bq)) < 1e-6 ? '#a9bab4' : Math.abs(q / un - Math.round(q / un)) < 1e-6 ? '#d3dfdb' : '#e8efec'; g.fillRect(c * cw, 0, 1, cv.height); }
     f.notas.forEach(n => { const y = (ALTO - n.p) * lh; g.fillStyle = f.cor; g.fillRect(n.t * 4 * cw + 1, y + 1, Math.max(4, n.d * 4 * cw - 2), lh - 2); });
   };
   desenhaPR();
