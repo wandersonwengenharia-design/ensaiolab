@@ -5,6 +5,17 @@ Plataforma de ensaio e produção musical que complementa o leitor de partituras
 - **App instalável (a partir da Rev. 03):** este repositório, publicado pelo GitHub Pages.
 - **Versão claude.ai (Rev. 00–02):** https://claude.ai/artifact/8zLA4szb64oNe8fxUWGLHR. Continua no ar e não foi alterada.
 
+## Rev. 06 — 30/12/2026 — Visual de console e ferramentas do estúdio
+### Novo
+- **Visual novo em todo o app** (projetos, estúdio, afinador, folhas): fundo verde-grafite, destaque menta, cantos retos e números em fonte monoespaçada, no estilo de um console de áudio. As fontes Jost e JetBrains Mono (licença SIL OFL, em `fonts/`) vão junto com o app e funcionam sem internet.
+- **Ícone novo** na mesma paleta. No iPhone, o ícone da tela de início só muda se você remover o app e adicioná-lo de novo; os projetos não são afetados, porque ficam guardados no navegador.
+- **Barra de status no estúdio** (logo abaixo do topo): andamento, compasso, tom e medidor de nível geral. Tocar em BPM, compasso ou tom abre os Ajustes.
+- **Mixer** (botão *Mixer* na barra de status): um canal por faixa, com fader vertical, medidor de nível ao vivo, panorâmico e botões M (mudo) e S (solo), mais o canal Master. Toque duas vezes no fader ou no panorâmico para voltar ao padrão.
+- **Acordes do tom** no editor das faixas de instrumento (piano, baixo, cordas, synth). Os 7 acordes do tom do projeto aparecem em cifra (C, Dm, Em…) com o grau (I, ii, iii…). Cada toque põe o acorde no compasso do cursor e passa o cursor para o compasso seguinte. Se já houver notas naquele compasso, elas são trocadas pelo acorde; *Desfazer* volta atrás.
+### Mantido
+- Projetos, gravações, versões, contas e parceiros das revisões anteriores continuam iguais. Os formatos e as chaves de armazenamento não mudaram.
+- As faixas que já existem mantêm as cores que tinham. As cores novas valem para faixas criadas a partir de agora.
+
 ## Rev. 05 — 03/12/2026 — Parceiros e nuvem (Supabase)
 ### Novo
 - **Conta** (ícone de pessoa na tela de projetos): criar conta ou entrar com e-mail e senha. Sem conta, o app continua funcionando só no aparelho, como antes.

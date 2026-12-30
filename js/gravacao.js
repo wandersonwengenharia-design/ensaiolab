@@ -111,7 +111,7 @@ const Grav = {
     // reprocessa blocos que chegaram durante a contagem (ficam antes do zero e são descartados)
     this.pk = []; this.blocos.forEach(b => this.acumula(b.t, b.d));
     const pista = document.querySelector(`.pista[data-faixa="${f.id}"]`);
-    this.regEl = document.createElement('div'); this.regEl.className = 'reg gravando'; this.regEl.style.setProperty('--cor', '#ff3b47');
+    this.regEl = document.createElement('div'); this.regEl.className = 'reg gravando'; this.regEl.style.setProperty('--cor', '#e5675a');
     this.regEl.style.left = this.iniQ * EST.zoom + 'px'; this.regEl.style.width = '2px';
     this.regEl.innerHTML = '<div class="fundo-reg"><canvas height="56"></canvas></div>';
     pista && pista.append(this.regEl);
@@ -124,13 +124,13 @@ const Grav = {
     const cv = $('pgOnda'), W = cv.clientWidth, H = 110, dpr = Math.min(2, devicePixelRatio || 1);
     if (cv.width !== Math.round(W * dpr)) { cv.width = Math.round(W * dpr); cv.height = H * dpr; }
     const g = cv.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
-    g.fillStyle = '#3a2228'; g.fillRect(0, H / 2, W, 1);
+    g.fillStyle = '#3a2a27'; g.fillRect(0, H / 2, W, 1);
     if (!this.ativo) return;
     const el = Math.max(0, Tone.context.currentTime - this.inicio - this.lat);
     $('pgTempo').textContent = mmss(el, true);
     // onda rolando: últimos ~5 s, 3 px por bloco de 10 ms
     const n = this.pk.length, cols = Math.floor(W / 3);
-    g.fillStyle = '#ff5a64';
+    g.fillStyle = '#e5675a';
     for (let i = 0; i < cols; i++) { const k = n - cols + i; if (k < 0) continue; const v = Math.min(1, (this.pk[k] || 0) * 1.6), a = Math.max(1, v * H * 0.48); g.fillRect(i * 3, H / 2 - a, 2, a * 2); }
     // trecho crescendo na linha do tempo
     if (this.regEl) {
@@ -138,7 +138,7 @@ const Grav = {
       this.regEl.style.width = w + 'px';
       const c = this.regEl.querySelector('canvas'), Wc = Math.min(4000, Math.round(w));
       if (c.width !== Wc) c.width = Wc;
-      const gc = c.getContext('2d'); gc.clearRect(0, 0, Wc, 56); gc.fillStyle = '#ff6b73';
+      const gc = c.getContext('2d'); gc.clearRect(0, 0, Wc, 56); gc.fillStyle = '#ec8072';
       for (let x = 0; x < Wc; x++) { const k = Math.floor(x / Wc * n), v = Math.min(1, (this.pk[k] || 0) * 1.6), a = Math.max(0.5, v * 26); gc.fillRect(x, 28 - a, 1, a * 2); }
       if (fimQ > totalQ() - barQ()) { EST.p.compassos += 8; const W2 = totalQ() * EST.zoom; desenhaRegua(); $('pistas').style.width = W2 + 'px'; document.querySelectorAll('.pista').forEach(p => p.querySelectorAll('.bloco').forEach(b => { b.style.width = W2 + 'px'; })); }
     }

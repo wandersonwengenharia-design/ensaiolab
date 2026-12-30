@@ -23,12 +23,14 @@ No iPhone: abra o link no Safari › botão Compartilhar › **Adicionar à Tela
 | `js/armazem.js` | armazenamento no aparelho (nomes permanentes) |
 | `js/estudio.js` | faixas, mixagem, edição, desfazer/refazer, exportação |
 | `js/gravacao.js` | gravação pelo microfone sincronizada com a base |
+| `js/ferramentas.js` | barra de status, mixer com medidores e acordes do tom (Rev. 06) |
 | `js/afinador.js` | afinador (método YIN) |
 | `js/nuvem.js` | conta, sincronização, mesclagem, convites e histórico (Supabase) |
 | `js/app.js` | lista de projetos, lixeira, conta, parceiros, instalação e atualização |
 | `supabase/01-esquema.sql` | tabelas e regras de segurança do banco |
 | `sw.js`, `manifest.webmanifest` | funcionamento offline e instalação |
 | `vendor/Tone.js` | Tone.js 14.8.49 (licença MIT, ver `vendor/Tone.LICENSE.md`) |
+| `fonts/` | Jost e JetBrains Mono (SIL OFL, ver `fonts/*.LICENSE`) |
 | `vendor/supabase.js` | supabase-js 2.119.1 (licença MIT, ver `vendor/supabase.LICENSE`) |
 
 A cada revisão: atualizar `REV` em `js/base.js` e em `sw.js` e registrar a revisão no CHANGELOG.

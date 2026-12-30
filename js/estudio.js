@@ -4,7 +4,7 @@
 // Formato compatível com os projetos de estúdio da Rev. 02 (versão claude.ai).
 'use strict';
 const EST = { p: null, id: null, criado: 0, sel: null, selReg: null, buf: {}, picos: {}, g: null, play: false, pos: 0, zoom: 22, loop: false, loopA: 0, loopB: 0, raf: 0, salvarT: 0, durNota: 1, alvoImport: null, gravando: false };
-const CORES = ['#2ec4b6', '#ff8a5b', '#f5b942', '#7bdff2', '#c3a6ff', '#9be15d', '#ff7eb6', '#5b9dff'];
+const CORES = ['#7fd0bd', '#e0a46a', '#e0c05a', '#8fb8e0', '#b9a0e0', '#a6cf7a', '#e08aa8', '#6fb4c8'];
 const INSTR = { piano: 'Piano', baixo: 'Baixo', cordas: 'Cordas', synth: 'Synth' };
 const BAT = [['bumbo', 'Bumbo'], ['surdo', 'Surdo'], ['caixa', 'Caixa'], ['chimbal', 'Chimbal'], ['pandeiro', 'Pandeiro'], ['tamborim', 'Tamborim']];
 const RITMOS = {
@@ -93,7 +93,7 @@ function kit(destino) {
 function desmonta() {
   try { Tone.Transport.cancel(0); } catch (e) {}
   if (!EST.g) return;
-  const tudo = [EST.g.master, EST.g.click, EST.g.mloop];
+  const tudo = [EST.g.master, EST.g.click, EST.g.mloop, EST.g.medM, ...Object.values(EST.g.med || {})];
   Object.values(EST.g.nos).forEach(n => tudo.push(n.ch, n.rev, n.del, n.comp, n.eq, n.lp, n.hp, ...n.fontes));
   tudo.forEach(x => { try { x && x.dispose(); } catch (e) {} });
   EST.g = null;
@@ -134,6 +134,10 @@ function monta(opts = {}) {
     }
     nos[f.id] = n;
   });
+  const med = {}; let medM = null;   // medidores de nível (mixer e barra de status)
+  if (!opts.exportando) {
+    try { medM = new T.Meter({ smoothing: 0.8 }); master.connect(medM); p.faixas.forEach(f => { const m = new T.Meter({ smoothing: 0.8 }); nos[f.id].ch.connect(m); med[f.id] = m; }); } catch (e) {}
+  }
   let click = null, mloop = null;
   if (!opts.exportando) {
     click = new T.MembraneSynth({ octaves: 2, envelope: { attack: 0.001, decay: 0.05, sustain: 0, release: 0.02 } }).toDestination(); click.volume.value = -6;
@@ -143,7 +147,7 @@ function monta(opts = {}) {
     if (T.Transport.loop) { T.Transport.loopStart = q2s(EST.loopA); T.Transport.loopEnd = q2s(EST.loopB); }
     else if (!opts.gravando) T.Transport.scheduleOnce(() => { setTimeout(() => para(true), 0); }, q2s(totalQ()));
   } else T.Transport.loop = false;
-  EST.g = { master, nos, click, mloop };
+  EST.g = { master, nos, click, mloop, med, medM };
   return prontos;
 }
 function aplicaMixer() {
@@ -404,7 +408,7 @@ function moveCursorPara(q) { const t = EST.play && !EST.gravando; if (EST.gravan
 function desenhaEditor() {
   const f = faixaSel();
   $('editor').hidden = !f || EST.gravando; if (!f) return;
-  const A = $('edAcoes'), C = $('edCorpo'); A.innerHTML = ''; C.innerHTML = '';
+  const A = $('edAcoes'), C = $('edCorpo'); A.innerHTML = ''; C.innerHTML = ''; document.querySelectorAll('#editor > .acordes').forEach(e => e.remove());
   const btn = (t, fn, cls) => { const b = document.createElement('button'); b.className = 'btn' + (cls ? ' ' + cls : ''); b.textContent = t; b.onclick = fn; A.append(b); return b; };
   if (f.tipo === 'audio') {
     const r = f.regioes.find(x => x.id === EST.selReg);
@@ -425,6 +429,7 @@ function desenhaEditor() {
     sd.innerHTML = [[0.25, 'Semicolcheia'], [0.5, 'Colcheia'], [1, 'Semínima'], [2, 'Mínima'], [4, 'Semibreve']].map(([v, t]) => `<option value="${v}">${t}</option>`).join(''); sd.value = EST.durNota; sd.onchange = () => { EST.durNota = +sd.value; }; A.append(sd);
     botoesVersao(f, A, btn);
     btn('Limpar notas', e => { if (!confirmaBtn(e.target)) return; f.notas = []; mudou(true); desenha(); }, 'perigo');
+    if (typeof Ferr !== 'undefined') Ferr.acordes(f, C);
     pianoRoll(f, C);
   } else {
     $('edTit').textContent = f.nome + ' · ritmo (1 compasso, repete na música toda)';
@@ -497,12 +502,12 @@ function pianoRoll(f, C) {
   tec.className = 'teclas'; tec.width = 44 * dpr; tec.height = linhas * lh * dpr; tec.style.width = '44px'; tec.style.height = linhas * lh + 'px';
   const Wc = Math.min(16000, cols * cw); cv.width = Wc; cv.height = linhas * lh; cv.style.width = Wc + 'px'; cv.style.height = linhas * lh + 'px';
   const gt = tec.getContext('2d'); gt.scale(dpr, dpr);
-  for (let i = 0; i < linhas; i++) { const p = ALTO - i, preta = [1, 3, 6, 8, 10].includes(p % 12); gt.fillStyle = preta ? '#1b2230' : '#e9edf3'; gt.fillRect(0, i * lh, 44, lh - 1); if (p % 12 === 0) { gt.fillStyle = '#334'; gt.font = '10px sans-serif'; gt.fillText('C' + (p / 12 - 1), 4, i * lh + 13); } }
+  for (let i = 0; i < linhas; i++) { const p = ALTO - i, preta = [1, 3, 6, 8, 10].includes(p % 12); gt.fillStyle = preta ? '#1a1e1c' : '#d5dcd8'; gt.fillRect(0, i * lh, 44, lh - 1); if (p % 12 === 0) { gt.fillStyle = '#3a413d'; gt.font = '10px "JetBrains Mono", monospace'; gt.fillText('C' + (p / 12 - 1), 4, i * lh + 13); } }
   const desenhaPR = () => {
-    const g = cv.getContext('2d'); g.fillStyle = '#0e1116'; g.fillRect(0, 0, cv.width, cv.height);
-    for (let i = 0; i < linhas; i++) { const p = ALTO - i; if ([1, 3, 6, 8, 10].includes(p % 12)) { g.fillStyle = '#121822'; g.fillRect(0, i * lh, cv.width, lh); } g.fillStyle = '#1a2230'; g.fillRect(0, i * lh + lh - 1, cv.width, 1); }
+    const g = cv.getContext('2d'); g.fillStyle = '#1e2220'; g.fillRect(0, 0, cv.width, cv.height);
+    for (let i = 0; i < linhas; i++) { const p = ALTO - i; if ([1, 3, 6, 8, 10].includes(p % 12)) { g.fillStyle = '#1a1e1c'; g.fillRect(0, i * lh, cv.width, lh); } g.fillStyle = '#262c29'; g.fillRect(0, i * lh + lh - 1, cv.width, 1); }
     const bq = barQ(), un = 4 / EST.p.comp[1];
-    for (let c = 0; c <= cols; c++) { const q = c / 4; g.fillStyle = Math.abs(q / bq - Math.round(q / bq)) < 1e-6 ? '#3b4a63' : Math.abs(q / un - Math.round(q / un)) < 1e-6 ? '#232d3d' : '#161c27'; g.fillRect(c * cw, 0, 1, cv.height); }
+    for (let c = 0; c <= cols; c++) { const q = c / 4; g.fillStyle = Math.abs(q / bq - Math.round(q / bq)) < 1e-6 ? '#4a524e' : Math.abs(q / un - Math.round(q / un)) < 1e-6 ? '#323936' : '#232826'; g.fillRect(c * cw, 0, 1, cv.height); }
     f.notas.forEach(n => { const y = (ALTO - n.p) * lh; g.fillStyle = f.cor; g.fillRect(n.t * 4 * cw + 1, y + 1, Math.max(4, n.d * 4 * cw - 2), lh - 2); });
   };
   desenhaPR();
