@@ -16,13 +16,37 @@ const Bib = {
     this.lista();
   },
   async lista() {
+    this.recentes();
     if (this.filtro === 'estudio' || this.filtro === 'lixeira') { await App.lista(); if (this.filtro === 'lixeira') await this.listaItens(true); this.aplicaBusca(); return; }
     $('listaProj').innerHTML = '';
     await this.listaItens(false);
     this.aplicaBusca(); App.infoEspaco();
   },
+  // Rev. 11: faixa "Recentes" com o que foi aberto por último (projetos, partituras e cifras juntos)
+  async recentes() {
+    const R = $('recentes'), F = $('recentesFaixa');
+    if (this.filtro === 'lixeira') { R.hidden = true; return; }
+    let proj = []; try { proj = await Armazem.listar(); } catch (e) {}
+    const bib = await this.todos();
+    const todos = [
+      ...proj.filter(p => !p.excluido).map(p => ({ k: 'estudio', t: p.editado || 0, nome: p.titulo, sub: `${(p.resumo || {}).faixas || 0} faixa(s)`, abre: () => abreProjeto(p) })),
+      ...bib.filter(i => !i.excluido).map(i => ({ k: i.tipo, t: i.aberto || i.editado || i.criado || 0, nome: i.titulo, sub: i.tipo === 'partitura' ? (i.compassos ? i.compassos + ' compassos' : 'Partitura') : (i.tom ? 'Tom ' + i.tom : 'Cifra'), abre: () => this.abre(i) })),
+    ].sort((a, b) => b.t - a.t).slice(0, 8);
+    F.innerHTML = '';
+    R.hidden = todos.length < 2;
+    const rot = { estudio: 'Estúdio', partitura: 'Partitura', cifra: 'Cifra' };
+    todos.forEach(o => {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'rec rec-' + o.k;
+      b.innerHTML = '<i></i><small></small><b></b><span></span>';
+      b.querySelector('small').textContent = rot[o.k];
+      b.querySelector('b').textContent = o.nome || 'Sem nome';
+      b.querySelector('span').textContent = o.sub;
+      b.onclick = o.abre; F.append(b);
+    });
+  },
   aplicaBusca() {
     const q = this.busca.trim().toLowerCase();
+    $('recentes').classList.toggle('busca-ativa', !!q);
     document.querySelectorAll('#listaProj > li').forEach(li => { if (li.classList.contains('vazio') || li.classList.contains('secao')) return; li.hidden = !!q && !li.textContent.toLowerCase().includes(q); });
   },
   async listaItens(lixeira) {

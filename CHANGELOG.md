@@ -5,6 +5,16 @@ Plataforma de ensaio e produção musical que complementa o leitor de partituras
 - **App instalável (a partir da Rev. 03):** este repositório, publicado pelo GitHub Pages.
 - **Versão claude.ai (Rev. 00–02):** https://claude.ai/artifact/8zLA4szb64oNe8fxUWGLHR. Continua no ar e não foi alterada.
 
+## Rev. 11 — 31/12/2026 — Recentes e braço escuro
+### Novo
+- **Recentes** na tela inicial: cartões com o que foi aberto por último, juntando projetos, partituras e cifras. Basta tocar para abrir.
+  - Arraste para o lado para ver mais.
+  - Os cartões somem durante uma busca e na Lixeira.
+### Mudou
+- O braço do violão, do cavaco e do bandolim agora é escuro, em tom de jacarandá, com cordas claras. A nota tocada aparece em verde com borda branca. O resto do app continua claro.
+### Mantido
+- Nenhuma função e nenhum dado mudou.
+
 ## Rev. 10 — 31/12/2026 — Refinamento visual com mockup do Canva
 ### Mudou
 - Mockup de referência das 4 telas gerado no Canva ("EnsaioLab — 4 telas de referência"). Os pontos dele foram aplicados no app.

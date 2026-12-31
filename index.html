@@ -21,7 +21,7 @@
 <!-- ============ PROJETOS ============ -->
 <section class="tela" id="telaProjetos">
   <header class="topo">
-    <div class="marca"><img src="icons/icon-192.png" alt="" width="34" height="34"><div><b>EnsaioLab</b><span id="selo">Rev. 10</span></div></div>
+    <div class="marca"><img src="icons/icon-192.png" alt="" width="34" height="34"><div><b>EnsaioLab</b><span id="selo">Rev. 11</span></div></div>
     <button class="ic conta-btn" id="abreConta" aria-label="Minha conta" title="Minha conta"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><i id="contaPonto" hidden></i></button>
     <button class="ic" data-abre-afinador aria-label="Afinador" title="Afinador"><svg viewBox="0 0 24 24"><path d="M12 3v4"/><path d="M5.6 6.6l2.1 2.1"/><path d="M18.4 6.6l-2.1 2.1"/><path d="M12 21a7 7 0 0 1-7-7h14a7 7 0 0 1-7 7z"/><path d="M12 14l3-5"/></svg></button>
   </header>
@@ -44,6 +44,7 @@
       <button class="btn" id="cfExemplo">Abrir exemplo</button>
       <p class="dica">Escolha um áudio ou vídeo (MP3, M4A, WAV, MP4). Os acordes são tirados aqui no aparelho. A letra você cola e sincroniza tocando; para transcrever automaticamente, use o app do claude.ai e copie o texto.</p>
     </div>
+    <section class="recentes" id="recentes" hidden aria-label="Recentes"><h2>Recentes</h2><div class="rec-faixa" id="recentesFaixa"></div></section>
     <input class="busca" id="buscaBib" type="search" placeholder="Buscar projeto" aria-label="Buscar na biblioteca">
     <ul class="lista" id="listaProj"></ul>
     <div class="bib-rodape"><button class="btn mini" id="importaBackup">Importar backup</button><span>Traz partituras, cifras e projetos do app antigo (arquivo .json).</span></div>
