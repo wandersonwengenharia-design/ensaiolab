@@ -871,3 +871,12 @@ html[data-tema=escuro] ::selection{background:#1fc7a444}
 .editor.min>*:not(.ed-topo){display:none!important}
 .editor.min{max-height:none!important;height:auto!important}
 .editor.min .ed-min svg{transform:rotate(180deg)}
+
+/* ===================== Rev. 14 · tamanho por pinça; sem botões fixos sobre a partitura ===================== */
+.pt-instr{position:relative}
+.pt-instr,.pt-estante{touch-action:pan-x pan-y}
+.pt-pinca{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:5;pointer-events:none;background:rgba(23,48,42,.82);color:#fff;font:700 18px var(--ui);padding:8px 16px;border-radius:999px;font-variant-numeric:tabular-nums}
+.pt-instr-topo .seg{max-width:78%}
+#ptPos.cima svg rect:first-child{fill:currentColor}
+#ptPos:not(.cima) svg rect:last-child{fill:currentColor}
+.pt-braco svg{pointer-events:none}

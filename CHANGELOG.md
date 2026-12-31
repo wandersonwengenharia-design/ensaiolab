@@ -5,6 +5,17 @@ Plataforma de ensaio e produção musical que complementa o leitor de partituras
 - **App instalável (a partir da Rev. 03):** este repositório, publicado pelo GitHub Pages.
 - **Versão claude.ai (Rev. 00–02):** https://claude.ai/artifact/8zLA4szb64oNe8fxUWGLHR. Continua no ar e não foi alterada.
 
+## Rev. 14 — 31/12/2026 — Tamanho por gesto, mais espaço na tela da partitura
+### Mudou
+- Os botões − % + da Rev. 13 saíram da tela da partitura. Eles tiravam espaço da visão. O tamanho agora se ajusta com **gesto de pinça** (dois dedos):
+  - **Na partitura:** afastar os dedos aumenta e aproximar diminui. Um toque duplo volta ao tamanho padrão.
+  - **No teclado ou no braço** (violão, cavaco, bandolim): o mesmo gesto, de 70% a 180%. Um toque duplo volta a 100%.
+  - Durante o gesto aparece a porcentagem no meio da área, que some ao soltar.
+- O botão **instrumento em cima / embaixo** virou um ícone pequeno no topo da tela, ao lado do Estúdio. O retângulo cheio mostra onde o instrumento está.
+- A linha de controles que ficava acima do braço foi removida. O nome da nota voltou para a linha das abas.
+### Mantido
+- Os tamanhos e a posição escolhidos continuam salvos no aparelho. Nenhum dado mudou.
+
 ## Rev. 13 — 31/12/2026 — Editor recolhível e partitura ajustável
 ### Corrigido
 - **Estúdio:** o **X** do editor de notas não esconde mais o editor de vez.

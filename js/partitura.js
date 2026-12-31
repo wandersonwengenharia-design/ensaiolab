@@ -255,7 +255,7 @@ const PT = {
     $('ptPlayIco').innerHTML = this.tocando ? '<rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/>' : '<path d="M7 4l14 8-14 8z"/>';
     $('ptPlay').setAttribute('aria-label', this.tocando ? 'Pausar' : 'Tocar');
   },
-  aplicaZoom(d) { this.zoom = Math.min(2, Math.max(0.4, +(this.zoom + d).toFixed(2))); CONF.ptZoom = this.zoom; salvaConf(); $('ptZoomV').textContent = Math.round(this.zoom * 100 / (innerWidth < 600 ? 0.7 : 1)) + '%'; if (!this.pronta) return; this.osmd.zoom = this.zoom; this.osmd.render(); this.irPara(this.cur); },
+  aplicaZoom(d) { this.zoom = Math.min(2, Math.max(0.4, +(this.zoom + d).toFixed(2))); CONF.ptZoom = this.zoom; salvaConf(); if (!this.pronta) return; this.osmd.zoom = this.zoom; this.osmd.render(); this.irPara(this.cur); },
   // ---------- levar para o Estúdio (vira uma faixa de piano com as notas) ----------
   async aoEstudio() {
     if (!this.pronta) return;
@@ -287,8 +287,6 @@ $('ptAndamento').addEventListener('input', e => {
 });
 $('ptTimbre').addEventListener('change', () => { CONF.ptTimbre = $('ptTimbre').value; salvaConf(); if (PT.synth) PT.criaSynth(); });
 $('ptMetro').addEventListener('click', () => { CONF.ptMetro = !CONF.ptMetro; salvaConf(); $('ptMetro').setAttribute('aria-pressed', !!CONF.ptMetro); });
-$('ptZoomM').addEventListener('click', () => PT.aplicaZoom(-0.15));
-$('ptZoomP').addEventListener('click', () => PT.aplicaZoom(0.15));
 $('ptAoEstudio').addEventListener('click', () => PT.aoEstudio());
 $('ptVoltar').addEventListener('click', () => { PT.pausa(); App.mostra('telaProjetos'); Bib.lista(); });
 {
@@ -326,19 +324,48 @@ function exemploXML() {
 // Rev. 13: tamanho do instrumento e posição (em cima ou embaixo da partitura)
 PT.zi = CONF.ptInst || 1;
 PT.zoom = CONF.ptZoom || PT.zoom;
-PT.instTam = function (d) {
-  this.zi = Math.min(1.8, Math.max(0.6, +(this.zi + d).toFixed(2))); CONF.ptInst = this.zi; salvaConf();
-  $('ptInstV').textContent = Math.round(this.zi * 100) + '%';
+PT.instTam = function (d, abs) {
+  this.zi = Math.min(1.8, Math.max(0.7, +(abs ? d : this.zi + d).toFixed(2))); CONF.ptInst = this.zi; salvaConf();
   document.documentElement.style.setProperty('--pt-zi', this.zi);
   if (this.vis !== 'teclado') this.braco(this.ultimas || []);
 };
 PT.lugarInstr = function (p) {
   CONF.ptPos = p; salvaConf();
   $('telaPartitura').classList.toggle('instr-cima', p === 'cima');
-  $('ptPosTxt').textContent = p === 'cima' ? 'Para baixo' : 'Para cima';
+  $('ptPos').setAttribute('aria-label', p === 'cima' ? 'Pôr o instrumento embaixo da partitura' : 'Pôr o instrumento em cima da partitura');
+  $('ptPos').classList.toggle('cima', p === 'cima');
 };
-$('ptInstM').addEventListener('click', () => PT.instTam(-0.1));
-$('ptInstP').addEventListener('click', () => PT.instTam(0.1));
 $('ptPos').addEventListener('click', () => PT.lugarInstr(CONF.ptPos === 'cima' ? 'baixo' : 'cima'));
 PT.instTam(0); PT.lugarInstr(CONF.ptPos === 'cima' ? 'cima' : 'baixo');
-$('ptZoomV').textContent = Math.round(PT.zoom * 100 / (innerWidth < 600 ? 0.7 : 1)) + '%';
+
+// Rev. 14: tamanho por gesto de pinça (dois dedos), sem botões ocupando a tela
+// partitura: pinça = zoom (prévia instantânea, redesenha ao soltar); toque duplo = volta ao padrão
+// instrumento: pinça = tamanho do teclado/braço; toque duplo = 100%
+PT.pinca = function (alvo, selo, ini, prev, fim) {
+  let d0 = 0, base = 1, v = 1, t = 0, ultimoToque = 0;
+  const dist = e => Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
+  const mostra = x => { selo.textContent = Math.round(x * 100) + '%'; selo.hidden = false; clearTimeout(t); };
+  const esconde = () => { t = setTimeout(() => { selo.hidden = true; }, 700); };
+  alvo.addEventListener('touchstart', e => {
+    if (e.touches.length === 2) { d0 = dist(e); base = ini(); v = base; mostra(v / PT.padrao(alvo)); e.preventDefault(); }
+    else if (e.touches.length === 1) { const ag = Date.now(); if (ag - ultimoToque < 300) { e.preventDefault(); fim(PT.padrao(alvo)); mostra(1); esconde(); ultimoToque = 0; return; } ultimoToque = ag; }
+  }, { passive: false });
+  // move/fim escutados na janela: o desenho do braço é refeito durante o gesto e o alvo do toque pode sair da página
+  window.addEventListener('touchmove', e => {
+    if (e.touches.length !== 2 || !d0) return; e.preventDefault();
+    v = base * dist(e) / d0; v = prev(v); mostra(v / PT.padrao(alvo));
+  }, { passive: false });
+  ['touchend', 'touchcancel'].forEach(ev => window.addEventListener(ev, e => { if (d0 && e.touches.length < 2) { d0 = 0; fim(v); esconde(); } }));
+  ['gesturestart', 'gesturechange'].forEach(ev => alvo.addEventListener(ev, e => e.preventDefault()));
+};
+PT.padrao = alvo => alvo === $('ptEstante') ? (innerWidth < 600 ? 0.7 : 1) : 1;
+{
+  const folha = $('ptFolha');
+  PT.pinca($('ptEstante'), $('ptPincaV'), () => PT.zoom,
+    v => { v = Math.min(2, Math.max(0.4, v)); folha.style.transformOrigin = 'top center'; folha.style.transform = `scale(${v / PT.zoom})`; return v; },
+    v => { folha.style.transform = ''; PT.aplicaZoom(Math.min(2, Math.max(0.4, v)) - PT.zoom); });
+  let rq = 0;
+  PT.pinca(document.querySelector('.pt-instr'), $('ptPincaI'), () => PT.zi,
+    v => { v = Math.min(1.8, Math.max(0.7, v)); cancelAnimationFrame(rq); rq = requestAnimationFrame(() => PT.instTam(v, true)); return v; },
+    v => PT.instTam(v, true));
+}
