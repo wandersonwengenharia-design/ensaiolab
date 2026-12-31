@@ -365,7 +365,7 @@ function canais(abrir) {
   $('cabsToggle').addEventListener('click', e => { e.stopPropagation(); canais(); });
 }
 function redesenhaPista(f) { const pista = document.querySelector(`.pista[data-faixa="${f.id}"]`); if (!pista) return; pista.innerHTML = ''; if (f.tipo === 'audio') f.regioes.forEach(r => pista.append(desenhaRegiao(f, r))); else pista.append(desenhaBloco(f)); }
-function seleciona(id) { EST.sel = id; desenha(); }
+function seleciona(id) { if (EST.sel !== id) EST.edMin = false; EST.sel = id; desenha(); }
 
 // ---------- toques na linha do tempo ----------
 function qDoX(clientX) { const L = $('linha'), r = L.getBoundingClientRect(); return Math.max(0, (clientX - r.left + L.scrollLeft) / EST.zoom); }
@@ -440,6 +440,7 @@ function moveCursorPara(q) { const t = EST.play && !EST.gravando; if (EST.gravan
 function desenhaEditor() {
   const f = faixaSel();
   $('editor').hidden = !f || EST.gravando; if (!f) return;
+  $('editor').classList.toggle('min', !!EST.edMin); $('edFecha').hidden = !!EST.edMin;
   const A = $('edAcoes'), C = $('edCorpo'); A.innerHTML = ''; C.innerHTML = ''; document.querySelectorAll('#editor > .acordes').forEach(e => e.remove());
   const btn = (t, fn, cls) => { const b = document.createElement('button'); b.className = 'btn' + (cls ? ' ' + cls : ''); b.textContent = t; b.onclick = fn; A.append(b); return b; };
   if (f.tipo === 'audio') {
@@ -517,7 +518,15 @@ function renomeiaFaixa(f, el) {
   i.addEventListener('blur', () => fim(true));
   i.addEventListener('click', e => e.stopPropagation());
 }
-$('edFecha').addEventListener('click', () => { EST.sel = null; EST.selReg = null; desenha(); });
+// Rev. 13: o X e o título recolhem o editor (a faixa continua selecionada); tocar de novo mostra
+function editorRecolhe(sim) {
+  EST.edMin = sim; const e = $('editor'); e.classList.toggle('min', sim);
+  $('edMin').setAttribute('aria-expanded', !sim); $('edMinTxt').textContent = sim ? 'Mostrar editor' : 'Recolher';
+  $('edFecha').hidden = sim;
+  requestAnimationFrame(() => { $('cursor').style.height = Math.max($('linha').clientHeight, 36 + $('pistas').offsetHeight) + 'px'; });
+}
+$('edFecha').addEventListener('click', () => editorRecolhe(true));
+$('edMin').addEventListener('click', () => editorRecolhe(!EST.edMin));
 function divide(f) {
   const r = f.regioes.find(x => x.id === EST.selReg); if (!r) return;
   const q = s2q(tempoAtual());

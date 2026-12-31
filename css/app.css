@@ -841,3 +841,33 @@ html[data-tema=escuro] .rec{background:var(--painel)}
 html[data-tema=escuro] .msg,html[data-tema=escuro] .pt-dica{background:#e6f0ec;color:#0f1a17}
 html[data-tema=escuro] .lista li{background:var(--painel)}
 html[data-tema=escuro] ::selection{background:#1fc7a444}
+
+/* ===================== Rev. 13 · partitura: tamanhos e posição do instrumento; editor recolhível ===================== */
+.pt-estante-wrap{flex:1;min-height:120px;position:relative;display:flex;flex-direction:column}
+.pt-estante-wrap .pt-estante{flex:1;min-height:0}
+.pt-zoom{display:inline-flex;align-items:center;gap:2px;background:var(--painel);border:1px solid var(--borda);border-radius:999px;box-shadow:var(--sombra);padding:3px}
+.pt-zoom button{width:34px;height:32px;border:0;border-radius:999px;background:var(--regra);color:var(--tinta);font:600 20px var(--ui);line-height:1;cursor:pointer}
+.pt-zoom button:active{background:var(--acento);color:#fff}
+.pt-zoom span{min-width:46px;text-align:center;font:600 12px var(--ui);color:var(--suave);font-variant-numeric:tabular-nums}
+.pt-estante-wrap>.pt-zoom{position:absolute;right:10px;bottom:10px;z-index:3;opacity:.95}
+.pt-instr-topo{margin-bottom:4px}
+.pt-instr-topo .seg{max-width:100%}
+.pt-instr-ctl{display:flex;align-items:center;gap:8px;margin:2px 0 6px}
+.pt-instr-ctl .pt-notas{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pt-ctl{display:inline-flex;align-items:center;gap:4px;height:38px;padding:0 12px;border:1px solid var(--borda);border-radius:999px;background:var(--painel);color:var(--suave);font:600 12px var(--ui);cursor:pointer}
+.pt-ctl svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pt-zoom-i button{width:30px;height:30px;font-size:18px}
+.pt-zoom-i span{min-width:40px}
+.pt-kb{height:calc(76px * var(--pt-zi,1))!important}
+#telaPartitura.instr-cima>*{order:2}
+#telaPartitura.instr-cima>.topo,#telaPartitura.instr-cima>.pt-ajustes{order:0}
+#telaPartitura.instr-cima>.pt-instr{order:1;border-top:0;border-bottom:1px solid var(--linha)}
+/* editor do estúdio recolhido: fica só a barra do título */
+.ed-topo{gap:8px}
+.ed-min{flex:1;min-width:0;display:flex;align-items:center;gap:6px;border:0;background:none;padding:0;color:var(--tinta);cursor:pointer;text-align:left;font-family:var(--ui)}
+.ed-min b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ed-min svg{width:18px;height:18px;flex:none;fill:none;stroke:var(--acento-forte);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
+.ed-min small{margin-left:auto;flex:none;font:600 12px var(--ui);color:var(--acento-forte);background:var(--acento-suave);border-radius:999px;padding:4px 10px}
+.editor.min>*:not(.ed-topo){display:none!important}
+.editor.min{max-height:none!important;height:auto!important}
+.editor.min .ed-min svg{transform:rotate(180deg)}

@@ -5,6 +5,20 @@ Plataforma de ensaio e produção musical que complementa o leitor de partituras
 - **App instalável (a partir da Rev. 03):** este repositório, publicado pelo GitHub Pages.
 - **Versão claude.ai (Rev. 00–02):** https://claude.ai/artifact/8zLA4szb64oNe8fxUWGLHR. Continua no ar e não foi alterada.
 
+## Rev. 13 — 31/12/2026 — Editor recolhível e partitura ajustável
+### Corrigido
+- **Estúdio:** o **X** do editor de notas não esconde mais o editor de vez.
+  - Agora o editor só recolhe, e fica uma barra com o nome da faixa e o botão **Mostrar editor**.
+  - Toque na barra para abrir ou recolher.
+  - Ao escolher outra faixa, o editor dela abre aberto.
+### Novo (tela da partitura)
+- **Posição do instrumento:** o botão **Para cima / Para baixo** põe o teclado ou o braço acima ou abaixo da partitura.
+- **Tamanho da partitura:** botões − e + no canto da partitura, com a porcentagem.
+- **Tamanho do instrumento:** botões − e + ao lado, de 60% a 180%. Valem para o teclado e para o braço do violão, do cavaco e do bandolim.
+- As três escolhas ficam salvas no aparelho.
+### Mantido
+- Nenhum dado mudou. O instrumento continua embaixo até você trocar.
+
 ## Rev. 12 — 31/12/2026 — Tema claro ou escuro
 ### Novo
 - **Botão de tema** no topo da tela inicial, ao lado da conta. Cada toque passa para o próximo modo:

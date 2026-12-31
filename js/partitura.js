@@ -127,7 +127,7 @@ const PT = {
   },
   braco(midis) {
     const ins = this.CORDAS[this.vis], el = $('ptBraco'), nC = ins.cordas.length, nf = this.maxTraste();
-    const W = el.clientWidth || 360, esp = nC === 6 ? 17 : 21, topo = 14, H = topo + esp * (nC - 1) + 30;
+    const W = el.clientWidth || 360, zi = this.zi || 1, esp = Math.round((nC === 6 ? 17 : 21) * zi), topo = 14, H = topo + esp * (nC - 1) + 30;
     el.style.height = H + 'px';
     const x0 = 68, x1 = W - 10, larg = (x1 - x0) / nf, fx = f => f === 0 ? x0 - 13 : x0 + (f - 0.5) * larg, cy = ci => topo + ci * esp;
     let g = `<rect x="${x0}" y="${topo - 7}" width="${x1 - x0}" height="${esp * (nC - 1) + 14}" fill="#3a2b22" rx="6"/>`;
@@ -255,7 +255,7 @@ const PT = {
     $('ptPlayIco').innerHTML = this.tocando ? '<rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/>' : '<path d="M7 4l14 8-14 8z"/>';
     $('ptPlay').setAttribute('aria-label', this.tocando ? 'Pausar' : 'Tocar');
   },
-  aplicaZoom(d) { this.zoom = Math.min(2, Math.max(0.4, +(this.zoom + d).toFixed(2))); if (!this.pronta) return; this.osmd.zoom = this.zoom; this.osmd.render(); this.irPara(this.cur); },
+  aplicaZoom(d) { this.zoom = Math.min(2, Math.max(0.4, +(this.zoom + d).toFixed(2))); CONF.ptZoom = this.zoom; salvaConf(); $('ptZoomV').textContent = Math.round(this.zoom * 100 / (innerWidth < 600 ? 0.7 : 1)) + '%'; if (!this.pronta) return; this.osmd.zoom = this.zoom; this.osmd.render(); this.irPara(this.cur); },
   // ---------- levar para o Estúdio (vira uma faixa de piano com as notas) ----------
   async aoEstudio() {
     if (!this.pronta) return;
@@ -322,3 +322,23 @@ function exemploXML() {
   });
   return `<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE score-partwise PUBLIC "-//Recordare//DTD MusicXML 3.1 Partwise//EN" "http://www.musicxml.org/dtds/partwise.dtd"><score-partwise version="3.1"><work><work-title>Ode à Alegria</work-title></work><identification><creator type="composer">L. v. Beethoven</creator></identification><part-list><score-part id="P1"><part-name>Piano</part-name></score-part></part-list><part id="P1">${ms}</part></score-partwise>`;
 }
+
+// Rev. 13: tamanho do instrumento e posição (em cima ou embaixo da partitura)
+PT.zi = CONF.ptInst || 1;
+PT.zoom = CONF.ptZoom || PT.zoom;
+PT.instTam = function (d) {
+  this.zi = Math.min(1.8, Math.max(0.6, +(this.zi + d).toFixed(2))); CONF.ptInst = this.zi; salvaConf();
+  $('ptInstV').textContent = Math.round(this.zi * 100) + '%';
+  document.documentElement.style.setProperty('--pt-zi', this.zi);
+  if (this.vis !== 'teclado') this.braco(this.ultimas || []);
+};
+PT.lugarInstr = function (p) {
+  CONF.ptPos = p; salvaConf();
+  $('telaPartitura').classList.toggle('instr-cima', p === 'cima');
+  $('ptPosTxt').textContent = p === 'cima' ? 'Para baixo' : 'Para cima';
+};
+$('ptInstM').addEventListener('click', () => PT.instTam(-0.1));
+$('ptInstP').addEventListener('click', () => PT.instTam(0.1));
+$('ptPos').addEventListener('click', () => PT.lugarInstr(CONF.ptPos === 'cima' ? 'baixo' : 'cima'));
+PT.instTam(0); PT.lugarInstr(CONF.ptPos === 'cima' ? 'cima' : 'baixo');
+$('ptZoomV').textContent = Math.round(PT.zoom * 100 / (innerWidth < 600 ? 0.7 : 1)) + '%';
