@@ -276,7 +276,7 @@ function desenhaRegiao(f, r) {
   const w = Math.max(6, s2q(r.dur) * EST.zoom);
   el.style.left = r.ini * EST.zoom + 'px'; el.style.width = w + 'px'; el.style.setProperty('--cor', f.cor);
   const fr = document.createElement('div'); fr.className = 'fundo-reg';
-  const pk = EST.picos[r.a]; if (pk) fr.append(ondaCanvas(pk, r.off, r.dur, w, f.cor));
+  const pk = EST.picos[r.a]; if (pk) fr.append(ondaCanvas(pk, r.off, r.dur, w, '#ffffff'));
   el.append(fr);
   const b = document.createElement('b'); b.textContent = (EST.p.audios[r.a] || {}).nome || 'áudio'; el.append(b);
   if (sel) { const e = document.createElement('i'); e.className = 'alca esq'; e.dataset.alca = 'esq'; const d = document.createElement('i'); d.className = 'alca dir'; d.dataset.alca = 'dir'; el.append(e, d); }
@@ -288,7 +288,7 @@ function desenhaBloco(f) {
   el.style.left = '0px'; el.style.width = totalQ() * EST.zoom + 'px';
   const fr = document.createElement('div'); fr.className = 'fundo-reg';
   const cv = document.createElement('canvas'), W = Math.min(8000, Math.round(totalQ() * EST.zoom)), H = 56; cv.width = W; cv.height = H;
-  const g = cv.getContext('2d'); g.fillStyle = f.cor; const k = W / totalQ();
+  const g = cv.getContext('2d'); g.fillStyle = 'rgba(255,255,255,.92)'; const k = W / totalQ();
   if (f.tipo === 'midi') {
     const ps = f.notas.map(n => n.p), lo = Math.min(...ps, 48), hi = Math.max(...ps, 72), span = Math.max(12, hi - lo);
     f.notas.forEach(n => g.fillRect(n.t * k, H - 6 - (n.p - lo) / span * (H - 12), Math.max(2, n.d * k - 1), 3));

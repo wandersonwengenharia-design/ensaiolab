@@ -760,3 +760,28 @@ input[type=range]:disabled{opacity:.45}
 .cab-extra label{height:18px}
 .cab-extra input[type=range]{height:18px}
 .cab-extra .cx-fx{height:18px;line-height:14px;padding:1px 10px}
+
+/* ===================== Rev. 10 · refinamento a partir do mockup do Canva ===================== */
+/* segmentos: opção ativa cheia, em degradê */
+.seg{background:#e7efec;border-color:transparent;padding:4px;gap:2px}
+.seg button{padding:7px 14px;font-weight:600}
+.seg button[aria-pressed=true]{background:var(--grad);color:#fff;box-shadow:0 4px 12px rgba(20,179,148,.28)}
+/* regiões do estúdio: blocos cheios na cor da faixa, onda e notas em branco */
+.reg{background:linear-gradient(160deg,color-mix(in srgb,var(--cor) 88%,#fff),var(--cor));border:0;box-shadow:0 4px 10px color-mix(in srgb,var(--cor) 35%,transparent)}
+.reg b{color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.25)}
+.reg.sel{outline:3px solid var(--tinta);outline-offset:1px;border:0}
+.reg.falta{background:repeating-linear-gradient(45deg,#fbe9e7 0 6px,#fff 6px 12px);border:1px solid var(--perigo)}
+.reg.falta b{color:var(--perigo);text-shadow:none}
+.reg.gravando{background:linear-gradient(160deg,#f6847a,var(--rec))}
+/* cifra: acorde atual com cabeçalho cheio */
+.dg.atual{box-shadow:0 0 0 2px var(--acento),0 10px 24px rgba(20,179,148,.25)}
+.dg.atual b{display:block;background:var(--grad);color:#fff;border-radius:12px;margin:0 -2px 4px;padding:2px 0}
+.dg.atual small{color:var(--acento-forte);font-weight:600}
+/* biblioteca: títulos com mais peso, linhas com respiro */
+.lista li{padding-top:12px;padding-bottom:12px}
+.lista li .t,.lista li b{letter-spacing:-.01em}
+/* cabeçalhos das telas internas com leve sombra */
+.topo,.pt-topo,.cf-topo{box-shadow:0 1px 0 var(--linha),0 6px 16px rgba(23,48,42,.05)}
+.dg.atual b{align-self:stretch;text-align:center;margin:0 4px 4px}
+.pt-instr-topo .seg{max-width:82%}
+.pt-instr-topo .seg button{padding:7px 11px}

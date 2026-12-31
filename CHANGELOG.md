@@ -5,6 +5,16 @@ Plataforma de ensaio e produção musical que complementa o leitor de partituras
 - **App instalável (a partir da Rev. 03):** este repositório, publicado pelo GitHub Pages.
 - **Versão claude.ai (Rev. 00–02):** https://claude.ai/artifact/8zLA4szb64oNe8fxUWGLHR. Continua no ar e não foi alterada.
 
+## Rev. 10 — 31/12/2026 — Refinamento visual com mockup do Canva
+### Mudou
+- Mockup de referência das 4 telas gerado no Canva ("EnsaioLab — 4 telas de referência"). Os pontos dele foram aplicados no app.
+- **Estúdio**: as regiões das faixas são blocos cheios na cor da faixa, com onda e notas em branco.
+- **Seletores** (Teclado/Violão/Cavaco/Bandolim, Acordes/Letra com cifra e outros): a opção ativa fica preenchida em degradê.
+- **Cifra**: o nome do acorde atual aparece numa faixa em degradê no topo do cartão.
+- Cabeçalhos com sombra leve e listas com mais espaço.
+### Mantido
+- Nenhuma função e nenhum dado mudou. As cores das faixas continuam as mesmas.
+
 ## Rev. 09 — 30/12/2026 — Painel dos canais
 ### Novo
 - **Deslize para a direita na área dos canais** (à esquerda da linha do tempo) para abrir os ajustes de cada canal: volume, panorâmico (toque duas vezes para centralizar) e o botão *Efeitos e ajustes*. Deslize para a esquerda (sobre o nome do canal ou fora dos controles) para fechar.
