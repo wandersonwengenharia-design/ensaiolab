@@ -261,3 +261,8 @@ Armazem.persistir();
 App.pegaConviteDaUrl();
 Bib.filtra(['estudio', 'partitura', 'cifra'].includes(CONF.aba) ? CONF.aba : 'estudio');
 Nuvem.init().then(() => { App.atualizaConta(); App.conviteGuardado(); });
+
+// Rev. 12: botão de tema na tela inicial
+TEMA.aplica();
+$('temaBtn').addEventListener('click', () => aviso('Tema ' + TEMA.troca() + '.'));
+if (TEMA.mq) (TEMA.mq.addEventListener ? TEMA.mq.addEventListener('change', () => TEMA.aplica()) : TEMA.mq.addListener(() => TEMA.aplica()));

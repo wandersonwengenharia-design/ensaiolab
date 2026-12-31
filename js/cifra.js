@@ -268,10 +268,10 @@ function linha() {
   if (!W || !H) return;
   if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round(H * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); }
   const g = cv.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0);
-  g.fillStyle = '#fbfdfc'; g.fillRect(0, 0, W, H);
+  g.fillStyle = tc('#fbfdfc', '#15211e'); g.fillRect(0, 0, W, H);
   if (!CF.an) return;
   const pps = W < 600 ? 58 : 84, t = tempo(), X = s => W / 2 + (s - t) * pps, tA = t - W / 2 / pps, tB = t + W / 2 / pps;
-  g.font = '11px Jost,sans-serif'; g.fillStyle = '#7a8f89'; g.strokeStyle = '#c3d1cc'; g.lineWidth = 1;
+  g.font = '11px Jost,sans-serif'; g.fillStyle = tc('#7a8f89', '#8ea49e'); g.strokeStyle = tc('#c3d1cc', '#33463f'); g.lineWidth = 1;
   for (let s = Math.max(0, Math.floor(tA)); s <= tB; s++) { const x = X(s); g.beginPath(); g.moveTo(x, 0); g.lineTo(x, s % 5 ? 6 : 12); g.stroke(); if (s % (pps < 70 ? 2 : 1) === 0) g.fillText(mmss(s), x + 4, 13); }
   g.strokeStyle = 'rgba(23,48,42,.06)';
   for (const b of CF.an.b) if (b >= tA && b <= tB) { const x = X(b); g.beginPath(); g.moveTo(x, 20); g.lineTo(x, H); g.stroke(); }
@@ -281,18 +281,18 @@ function linha() {
   CF.segs.forEach((s, i) => {
     if (s.t1 < tA || s.t0 > tB) return;
     const x0 = X(s.t0) + 2, x1 = X(s.t1) - 2; if (x1 - x0 < 4) return;
-    g.fillStyle = i === atual ? '#12a58b' : '#e6efec'; g.beginPath(); (g.roundRect ? g.roundRect(x0, yC, x1 - x0, hC, 10) : g.rect(x0, yC, x1 - x0, hC)); g.fill();
+    g.fillStyle = i === atual ? '#12a58b' : tc('#e6efec', '#22332e'); g.beginPath(); (g.roundRect ? g.roundRect(x0, yC, x1 - x0, hC, 10) : g.rect(x0, yC, x1 - x0, hC)); g.fill();
     g.save(); g.beginPath(); g.rect(x0, yC, x1 - x0, hC); g.clip();
     const lx = Math.max(x0 + 8, Math.min(8, x1 - 60));
-    g.fillStyle = i === atual ? '#ffffff' : '#17302a'; g.font = `600 ${hC > 60 ? 22 : 18}px Jost,sans-serif`;
+    g.fillStyle = i === atual ? '#ffffff' : tc('#17302a', '#e3eeea'); g.font = `600 ${hC > 60 ? 22 : 18}px Jost,sans-serif`;
     g.fillText(nomeExport(s), lx, yC + hC * 0.48);
-    g.font = '12px Jost,sans-serif'; g.fillStyle = i === atual ? '#e3fbf5' : '#5b706a'; g.fillText(grau(s.r, s.q, CF.an.key) + (s.fix ? ' ✎' : ''), lx, yC + hC * 0.82);
+    g.font = '12px Jost,sans-serif'; g.fillStyle = i === atual ? '#e3fbf5' : tc('#5b706a', '#9db2ab'); g.fillText(grau(s.r, s.q, CF.an.key) + (s.fix ? ' ✎' : ''), lx, yC + hC * 0.82);
     g.restore();
   });
   const yW = yC + hC + 8, hW = H - yW - 6, mid = yW + hW / 2, pk = CF.an.pk || [];
   for (let i = Math.max(0, Math.floor(tA * 20)); i < Math.min(pk.length, tB * 20); i++) {
     const x = X(i / 20), a = pk[i] / 100 * hW / 2;
-    g.fillStyle = i / 20 < t ? '#12a58b' : '#c8d6d1'; g.fillRect(x, mid - a, Math.max(1.5, pps / 20 - 1.5), a * 2 || 1);
+    g.fillStyle = i / 20 < t ? '#1fc7a4' : tc('#c8d6d1', '#3a4d47'); g.fillRect(x, mid - a, Math.max(1.5, pps / 20 - 1.5), a * 2 || 1);
   }
   if (CF.loop) { g.fillStyle = 'rgba(227,169,28,.16)'; const a = X(CF.loopA), b = CF.loop === 2 ? X(CF.loopB) : X(t); g.fillRect(Math.min(a, b), 20, Math.abs(b - a), H - 20); }
   g.fillStyle = '#ef5b4c'; g.fillRect(W / 2 - 1, 18, 2, H - 18);
@@ -854,3 +854,5 @@ document.addEventListener('keydown', e => { if ($('telaCifra').hidden || !$('fol
 document.addEventListener('visibilitychange', () => { if (document.hidden && !$('telaCifra').hidden && $('folhaCfSync').hidden) cfA.pause(); });
 Cifra.para = () => cfA.pause();
 }
+
+window.addEventListener('tema', () => { try { if (!$('telaCifra').hidden) linha(); } catch (e) {} });

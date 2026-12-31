@@ -5,6 +5,19 @@ Plataforma de ensaio e produção musical que complementa o leitor de partituras
 - **App instalável (a partir da Rev. 03):** este repositório, publicado pelo GitHub Pages.
 - **Versão claude.ai (Rev. 00–02):** https://claude.ai/artifact/8zLA4szb64oNe8fxUWGLHR. Continua no ar e não foi alterada.
 
+## Rev. 12 — 31/12/2026 — Tema claro ou escuro
+### Novo
+- **Botão de tema** no topo da tela inicial, ao lado da conta. Cada toque passa para o próximo modo:
+  - ☀️ **Claro** (padrão).
+  - 🌙 **Escuro**.
+  - ◐ **Automático**: segue o modo claro/escuro do iPhone e muda sozinho quando ele muda.
+- O tema escuro vale para todas as telas e também é usado no estúdio, no piano roll, na linha do tempo da cifra e no braço dos instrumentos.
+- A partitura continua em "papel" claro para facilitar a leitura.
+- A escolha fica salva no aparelho e é aplicada antes de a tela aparecer, então não pisca branco ao abrir.
+### Mantido
+- O padrão continua claro. Nenhuma função e nenhum dado mudou.
+- Os PDFs e imagens exportados continuam com fundo branco.
+
 ## Rev. 11 — 31/12/2026 — Recentes e braço escuro
 ### Novo
 - **Recentes** na tela inicial: cartões com o que foi aberto por último, juntando projetos, partituras e cifras. Basta tocar para abrir.

@@ -10,6 +10,10 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="EnsaioLab">
 <link rel="manifest" href="manifest.webmanifest">
+<script>/* Rev. 12: aplica o tema (claro, escuro ou automático) antes de desenhar a tela */
+(function(){var t='claro';try{t=(JSON.parse(localStorage.getItem('ensaiolab.conf')||'{}').tema)||'claro';}catch(e){}
+var e=t==='escuro'||(t==='auto'&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches);
+document.documentElement.dataset.tema=e?'escuro':'claro';document.querySelector('meta[name=theme-color]').content=e?'#0f1a17':'#f2f6f4';})();</script>
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-180.png">
 <title>EnsaioLab</title>
@@ -21,8 +25,9 @@
 <!-- ============ PROJETOS ============ -->
 <section class="tela" id="telaProjetos">
   <header class="topo">
-    <div class="marca"><img src="icons/icon-192.png" alt="" width="34" height="34"><div><b>EnsaioLab</b><span id="selo">Rev. 11</span></div></div>
+    <div class="marca"><img src="icons/icon-192.png" alt="" width="34" height="34"><div><b>EnsaioLab</b><span id="selo">Rev. 12</span></div></div>
     <button class="ic conta-btn" id="abreConta" aria-label="Minha conta" title="Minha conta"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><i id="contaPonto" hidden></i></button>
+    <button class="ic" id="temaBtn" aria-label="Tema: claro" title="Tema claro, escuro ou automático"><svg viewBox="0 0 24 24"></svg></button>
     <button class="ic" data-abre-afinador aria-label="Afinador" title="Afinador"><svg viewBox="0 0 24 24"><path d="M12 3v4"/><path d="M5.6 6.6l2.1 2.1"/><path d="M18.4 6.6l-2.1 2.1"/><path d="M12 21a7 7 0 0 1-7-7h14a7 7 0 0 1-7 7z"/><path d="M12 14l3-5"/></svg></button>
   </header>
   <div class="proj-corpo">

@@ -1,6 +1,6 @@
 // EnsaioLab · utilidades comuns
 'use strict';
-const REV = '11';
+const REV = '12';
 const $ = id => document.getElementById(id);
 
 // ---------- mensagens ----------
@@ -18,6 +18,23 @@ document.querySelectorAll('[data-fecha]').forEach(b => b.addEventListener('click
 
 // ---------- preferências do aparelho ----------
 const CONF = Object.assign({ contagem: true, eco: false, latAuto: true, latMs: 120, metro: false, a4: 440, afInst: 'violao' }, (() => { try { return JSON.parse(localStorage.getItem('ensaiolab.conf') || '{}'); } catch (e) { return {}; } })());
+// Rev. 12: tema claro / escuro / automático (segue o iPhone)
+const TEMA = {
+  ICON: { claro: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>', escuro: '<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>', auto: '<circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/>' },
+  NOME: { claro: 'claro', escuro: 'escuro', auto: 'automático (segue o iPhone)' },
+  mq: window.matchMedia ? matchMedia('(prefers-color-scheme: dark)') : null,
+  escuro() { return document.documentElement.dataset.tema === 'escuro'; },
+  aplica() {
+    const t = CONF.tema || 'claro', e = t === 'escuro' || (t === 'auto' && !!(this.mq && this.mq.matches)), antes = this.escuro();
+    document.documentElement.dataset.tema = e ? 'escuro' : 'claro';
+    const m = document.querySelector('meta[name=theme-color]'); if (m) m.content = e ? '#0f1a17' : '#f2f6f4';
+    const b = document.getElementById('temaBtn'); if (b) { b.querySelector('svg').innerHTML = this.ICON[t]; b.setAttribute('aria-label', 'Tema: ' + this.NOME[t]); }
+    if (antes !== e) window.dispatchEvent(new Event('tema'));
+  },
+  troca() { const ord = ['claro', 'escuro', 'auto']; CONF.tema = ord[(ord.indexOf(CONF.tema || 'claro') + 1) % 3]; salvaConf(); this.aplica(); return this.NOME[CONF.tema]; },
+};
+// cor conforme o tema: tc(claro, escuro)
+const tc = (claro, escuro) => TEMA.escuro() ? escuro : claro;
 function salvaConf() { try { localStorage.setItem('ensaiolab.conf', JSON.stringify(CONF)); } catch (e) {} }
 
 // ---------- som no iPhone ----------

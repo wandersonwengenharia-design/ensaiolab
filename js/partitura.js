@@ -139,9 +139,9 @@ const PT = {
     g += `<rect x="${x0 - 4}" y="${topo - 7}" width="5" height="${esp * (nC - 1) + 14}" fill="#efe4cf"/>`;
     ins.cordas.forEach((c, ci) => {
       g += `<line x1="${x0}" x2="${x1}" y1="${cy(ci)}" y2="${cy(ci)}" stroke="#e6d8bf" stroke-width="${(0.8 + ci * (nC === 6 ? 0.35 : 0.4)).toFixed(2)}"/>`;
-      g += `<text x="6" y="${cy(ci) + 4}" font-size="12" font-family="Jost,sans-serif" fill="#4f6660">${ci + 1}ª ${NOMES_NOTA[c % 12]}</text>`;
+      g += `<text x="6" y="${cy(ci) + 4}" font-size="12" font-family="Jost,sans-serif" fill="${tc('#4f6660', '#a9bdb6')}">${ci + 1}ª ${NOMES_NOTA[c % 12]}</text>`;
     });
-    for (let f = 1; f <= nf; f++) if ([1, 3, 5, 7, 9, 12, 15].includes(f)) g += `<text x="${fx(f)}" y="${H - 6}" text-anchor="middle" font-size="11" font-family="Jost,sans-serif" fill="#7a8f89">${f}</text>`;
+    for (let f = 1; f <= nf; f++) if ([1, 3, 5, 7, 9, 12, 15].includes(f)) g += `<text x="${fx(f)}" y="${H - 6}" text-anchor="middle" font-size="11" font-family="Jost,sans-serif" fill="${tc('#7a8f89', '#8ea49e')}">${f}</text>`;
     let fora = false;
     this.posicoes(midis, ins, nf).forEach(o => {
       const x = fx(o.f), y = cy(o.ci), nome = NOMES_NOTA[o.midi % 12];

@@ -534,12 +534,12 @@ function pianoRoll(f, C) {
   tec.className = 'teclas'; tec.width = 44 * dpr; tec.height = linhas * lh * dpr; tec.style.width = '44px'; tec.style.height = linhas * lh + 'px';
   const Wc = Math.min(16000, cols * cw); cv.width = Wc; cv.height = linhas * lh; cv.style.width = Wc + 'px'; cv.style.height = linhas * lh + 'px';
   const gt = tec.getContext('2d'); gt.scale(dpr, dpr);
-  for (let i = 0; i < linhas; i++) { const p = ALTO - i, preta = [1, 3, 6, 8, 10].includes(p % 12); gt.fillStyle = preta ? '#2d3f3a' : '#ffffff'; gt.fillRect(0, i * lh, 44, lh - 1); if (p % 12 === 0) { gt.fillStyle = '#5b706a'; gt.font = '10px "JetBrains Mono", monospace'; gt.fillText('C' + (p / 12 - 1), 4, i * lh + 13); } }
+  for (let i = 0; i < linhas; i++) { const p = ALTO - i, preta = [1, 3, 6, 8, 10].includes(p % 12); gt.fillStyle = preta ? tc('#2d3f3a', '#0b1311') : tc('#ffffff', '#d7e2de'); gt.fillRect(0, i * lh, 44, lh - 1); if (p % 12 === 0) { gt.fillStyle = '#5b706a'; gt.font = '10px "JetBrains Mono", monospace'; gt.fillText('C' + (p / 12 - 1), 4, i * lh + 13); } }
   const desenhaPR = () => {
-    const g = cv.getContext('2d'); g.fillStyle = '#fbfdfc'; g.fillRect(0, 0, cv.width, cv.height);
-    for (let i = 0; i < linhas; i++) { const p = ALTO - i; if ([1, 3, 6, 8, 10].includes(p % 12)) { g.fillStyle = '#eef4f2'; g.fillRect(0, i * lh, cv.width, lh); } g.fillStyle = '#e3ebe8'; g.fillRect(0, i * lh + lh - 1, cv.width, 1); }
+    const g = cv.getContext('2d'); g.fillStyle = tc('#fbfdfc', '#15211e'); g.fillRect(0, 0, cv.width, cv.height);
+    for (let i = 0; i < linhas; i++) { const p = ALTO - i; if ([1, 3, 6, 8, 10].includes(p % 12)) { g.fillStyle = tc('#eef4f2', '#1b2a26'); g.fillRect(0, i * lh, cv.width, lh); } g.fillStyle = '#e3ebe8'; g.fillRect(0, i * lh + lh - 1, cv.width, 1); }
     const bq = barQ(), un = 4 / EST.p.comp[1];
-    for (let c = 0; c <= cols; c++) { const q = c / 4; g.fillStyle = Math.abs(q / bq - Math.round(q / bq)) < 1e-6 ? '#a9bab4' : Math.abs(q / un - Math.round(q / un)) < 1e-6 ? '#d3dfdb' : '#e8efec'; g.fillRect(c * cw, 0, 1, cv.height); }
+    for (let c = 0; c <= cols; c++) { const q = c / 4; g.fillStyle = Math.abs(q / bq - Math.round(q / bq)) < 1e-6 ? tc('#a9bab4', '#4a5f59') : Math.abs(q / un - Math.round(q / un)) < 1e-6 ? tc('#d3dfdb', '#2f413c') : tc('#e8efec', '#23332f'); g.fillRect(c * cw, 0, 1, cv.height); }
     f.notas.forEach(n => { const y = (ALTO - n.p) * lh; g.fillStyle = f.cor; g.fillRect(n.t * 4 * cw + 1, y + 1, Math.max(4, n.d * 4 * cw - 2), lh - 2); });
   };
   desenhaPR();
@@ -780,3 +780,5 @@ async function exporta(semVoz) {
 $('exportar').addEventListener('click', () => { if (!EST.gravando) abreFolha('folhaExport'); });
 $('exMix').addEventListener('click', () => exporta(false));
 $('exBase').addEventListener('click', () => exporta(true));
+
+window.addEventListener('tema', () => { if (EST.p && !$('telaEstudio').hidden) desenha(); });
